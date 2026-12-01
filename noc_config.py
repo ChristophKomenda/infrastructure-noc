@@ -4,9 +4,7 @@ import os
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-KEYS = {'include_entities', 'exclude_entities', 'include_sections', 'exclude_sections'}
-SECTIONS = {'Server', 'Network', 'Webservices', 'Docker'}
-
+from custom_components.infrastructure_noc.filters import validate_config, filter_items, KEYS, SECTIONS
 
 def load_config(path=None):
     if path is None:
@@ -17,21 +15,4 @@ def load_config(path=None):
             return {}
         path = local
     data = json.loads(Path(path).expanduser().read_text())
-    if not isinstance(data, dict) or set(data) - KEYS:
-        raise ValueError('Unknown discovery configuration keys')
-    for key, values in data.items():
-        if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
-            raise ValueError(f'{key} must be a list of non-empty strings')
-        if key.endswith('sections') and set(values) - SECTIONS:
-            raise ValueError(f'Unknown section in {key}')
-    return data
-
-
-def filter_items(items, config):
-    def matches(eid, patterns):
-        return any(fnmatchcase(eid, p) for p in patterns)
-    return [i for i in items if
-            (not config.get('include_entities') or matches(i['entity_id'], config['include_entities']))
-            and not matches(i['entity_id'], config.get('exclude_entities', []))
-            and (not config.get('include_sections') or i['section'] in config['include_sections'])
-            and i['section'] not in config.get('exclude_sections', [])]
+    return validate_config(data)

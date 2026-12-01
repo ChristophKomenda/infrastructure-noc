@@ -10,3 +10,12 @@
 - [ ] Publish repository and stable v1.0.0 only after maintainer approval and applicable gates pass.
 
 HACS is not supported in this candidate and is not required for the CLI release.
+
+## Native 1.1.0 gates
+
+- [ ] Native integration setup, unload, duplicate entry and options tested on HA.
+- [ ] Admin dashboard generation and non-admin denial verified.
+- [ ] Resource loading, mobile UI and registry regeneration verified.
+- [ ] Clean HAOS install and HACS/Marketplace custom repository installation verified.
+- [ ] Hassfest and HACS validation pass; brands accepted for default catalog inclusion.
+- [ ] Standalone regression and release assets verified.
