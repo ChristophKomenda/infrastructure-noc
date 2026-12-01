@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.json
+backups/
+*.zip
+!config.example.json
+*.backup-*
+*.bak
+credentials
+*.token

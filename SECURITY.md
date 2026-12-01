@@ -1,0 +1,3 @@
+# Security
+
+Use a dedicated HA administrator token; it has broad permissions. Keep it private, revoke it on uninstall or suspected exposure. Prefer localhost or trusted HTTPS. The systemd installer stores credentials root-only (not encrypted at rest). Never expose previews, config.local.json, backups, logs containing private identifiers, or state files in public issues. Report vulnerabilities privately to the maintainer via GitHub private vulnerability reporting if enabled. No automated dependency audit or security review is a guarantee of security. Avoid simultaneous dashboard editing and reconciliation; HA writes lack atomic compare-and-swap.
