@@ -1,84 +1,191 @@
-# Infrastructure NOC
+<p align="center">
+  <img src="custom_components/infrastructure_noc/brand/icon.png" width="96" alt="Infrastructure NOC network monitoring icon">
+</p>
 
+# Infrastructure NOC — Automatic Home Assistant & Homelab Monitoring Dashboard
 
-[![Open in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=infrastructure-noc&category=integration)
+**Your infrastructure. Automatically discovered.**
 
-[![Native integration validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml)
+Infrastructure NOC is an open-source, self-hosted infrastructure monitoring dashboard for Home Assistant. Automatically organize existing server, Docker, network and webservice monitoring entities into native Lovelace views — without building every card yourself.
 
+[![Release](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-noc)](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) [![Native validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml) [![CLI validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Discover. Monitor. Understand.**
+**[Get started](#installation) · [Download](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) · [Features](#features) · [Report an issue](https://github.com/ChristophKomenda/infrastructure-noc/issues) · [Support development](https://github.com/sponsors/ChristophKomenda)**
 
-Automatically discover and visualize Home Assistant infrastructure, homelab hosts, Docker containers, network devices and webservices with native Lovelace dashboards. No custom frontend cards or mandatory vendor integrations.
+> Native Home Assistant integration available since v1.1.0. HACS validation passes; default catalog inclusion and clean catalog installation are not yet confirmed.
+
+## Why Infrastructure NOC?
+
+As a homelab grows, maintaining dashboards manually becomes repetitive. Infrastructure NOC turns existing Home Assistant monitoring data into a structured Network Operations Center (NOC), grouping metrics by device, area and technical category.
+
+- **Discover:** Find relevant entities already available in Home Assistant.
+- **Monitor:** View servers, networks, Docker containers and webservices in dedicated tabs.
+- **Understand:** Focus on recognized incident indicators instead of searching through every sensor.
+
+No mandatory vendor integrations, custom frontend cards or active network scans. The native integration needs no external access token, separate Python environment or systemd timer.
 
 ## Features
 
-- Passive discovery from Home Assistant states and entity, device and area registries.
-- Integration-aware heuristic classification into Server, Network, Webservices and Docker.
-- Overview, device-grouped detail views and conditional incident indicators.
-- Optional entity glob and section filters.
-- Five-minute Linux systemd synchronization, change detection, backups and manual-edit protection.
-- Local processing, no active network scans or telemetry from this tool.
+| View | What you can monitor, when corresponding entities exist |
+| --- | --- |
+| Overview | Discovery summary and navigation through view tabs |
+| Server | CPU, memory, storage, temperature and host diagnostics |
+| Network | Connectivity, WAN failover, DNS, latency and Powerline metrics |
+| Webservices | HTTP status, response times and certificate indicators |
+| Docker | Container state, restart counts and related metrics |
+| Incidents | Recognized problem, safety, connectivity and HTTP failure indicators |
 
-## Native Home Assistant integration (1.1.0 candidate)
+Discovery uses Home Assistant states and entity, device and area registries. Integration-aware heuristic classification and optional filters help reduce irrelevant information. Native views regenerate when the strategy runs; live entity states update through Home Assistant.
 
-Home Assistant 2026.5 or newer is the intended minimum. Install as a custom integration repository using HACS on supported older installations, or the Marketplace custom repository mechanism on newer installations where available. Alternatively copy `custom_components/infrastructure_noc` into the HA configuration directory's `custom_components` folder and restart Home Assistant. Add Infrastructure NOC under Settings > Devices & services > Add integration.
+## Real-world validation
 
-Register `/infrastructure_noc/strategy.js` as a JavaScript module in Settings > Dashboards > Resources (advanced mode may be necessary). Reload the browser, create a **new** admin-only dashboard and choose Infrastructure NOC under Community dashboards. If it is not shown, create a blank dashboard and use its raw configuration editor:
+Tested on Raspberry Pi 5 with Home Assistant Container 2026.11.1. In the maintainer's installation, 1,337 HA states were evaluated and 441 infrastructure entities discovered after classification improvements. The standalone dashboard decreased from 517 to 100 cards (80.7% fewer); incident cards decreased from 456 to 47 (89.7% fewer). The native API generated six views and 95 cards. These are installation-specific results, not measured rendering-speed gains or universal benchmarks.
+
+v1.1.0 passed 33 Python unit tests, JavaScript strategy tests, Hassfest and HACS validation without exclusions. Native dashboard rendering was checked in the maintainer's browser. Options flow, clean HACS/Marketplace installation and HAOS runtime still need practical validation.
+
+## Installation
+
+### Choose your installation method
+
+| | Native integration (recommended for most HA users) | Standalone CLI |
+| --- | --- | --- |
+| Requirements | Home Assistant 2026.5+ (intended minimum; tested on 2026.11.1) | Python 3.10+, HA admin token |
+| Dashboard | Native strategy, generated on demand | Stored Lovelace configuration |
+| Discovery refresh | Strategy regeneration | Manual or Linux systemd sync |
+| Filters | Integration options | JSON file |
+
+### Native integration
+
+**1. Install the integration**
+
+[![Open in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=infrastructure-noc&category=integration)
+
+Use the Marketplace custom repository mechanism where available, or add `https://github.com/ChristophKomenda/infrastructure-noc` as a custom repository of category Integration in HACS. Select v1.1.0 or later and install. The badge is a shortcut to add a custom repository, not a claim of default catalog listing.
+
+Alternatively, download the [latest release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest), extract it, and copy `custom_components/infrastructure_noc` into your HA configuration directory's `custom_components` folder. Restart Home Assistant after installation.
+
+**2. Add Infrastructure NOC**
+
+Go to **Settings → Devices & services → Add integration**, search for Infrastructure NOC and complete setup.
+
+**3. Register the dashboard resource**
+
+In **Settings → Dashboards → Resources**, add `/infrastructure_noc/strategy.js` as a JavaScript module. Advanced mode may be necessary. Reload the browser.
+
+**4. Create your dashboard**
+
+Create a new administrator-only dashboard and choose Infrastructure NOC under Community dashboards if available. Otherwise, create a blank dashboard and enter this in its raw configuration editor:
 
 ```yaml
 strategy:
   type: custom:infrastructure-noc
 ```
 
-The strategy generates views from current registries and states, with no external token or systemd timer. Registry changes regenerate the dashboard on supported HA versions; newly available states without registry changes may require reopening the dashboard. Use view tabs to navigate. Options on the integration allow comma-separated entity glob and section filters; reopen the dashboard after changing options. The native WebSocket endpoint is administrator-only. No stored Lovelace configuration is written by the integration. The standalone dashboard can remain active at its separate URL.
+Open the dashboard and use its view tabs. No external token or timer is required. Keep any existing standalone dashboard at a different URL.
 
-To remove the native integration, delete its strategy dashboard, remove the JavaScript resource, remove the integration entry and restart after removing the component files. Do not remove the standalone installation unless desired.
+### Configure discovery filters
 
-Native runtime and dashboard rendering have been validated on Home Assistant Container 2026.11.1. Local brand images are included. Clean Marketplace/HACS installation, options flow testing and catalog inclusion remain pending.
+Open the integration's options in Devices & services. Enter comma-separated entity glob patterns or section names. For example, include sections `Server, Docker` or exclude entities matching `sensor.*_debug`. Empty includes allow all discovered items. Exclusions win; includes narrow heuristic results rather than forcing unrelated entities into discovery. Section names are case-sensitive. Reopen the dashboard after changing options.
 
-## Standalone CLI requirements and status
+### Standalone CLI
 
-Python 3.10+, Home Assistant administrator long-lived access token, and network access to HA. Linux/systemd for automatic scheduling. The CLI may work on other platforms but synchronization uses Linux/POSIX file locks. Tested on Raspberry Pi 5 with Home Assistant Container; HAOS external-host installation, mobile UI and other environments still need validation. The standalone CLI is independent of the native integration. Neither is an official HA Core integration.
+<details>
+<summary>Install, configure and synchronize the standalone dashboard</summary>
 
-## Quick start
+Python 3.10+, network access to HA and a Home Assistant administrator long-lived access token are required. Linux/systemd is needed for automatic scheduling; synchronization uses POSIX file locks.
 
 From the extracted release source directory:
 
 ```bash
 bash install.sh
 .venv/bin/python noc.py --url http://127.0.0.1:8123 --output preview.json
-# Inspect preview locally before applying:
+# Inspect the preview locally before applying.
 .venv/bin/python noc.py --url http://127.0.0.1:8123 --apply
 .venv/bin/python noc_sync.py --adopt preview.json --apply
 .venv/bin/python noc_sync.py --apply
 ```
 
-Use the same URL for every invocation (set `HA_URL` or pass `--url`). The token is prompted without echo or supplied via `HA_TOKEN`. Use HTTPS for non-loopback connections on untrusted networks. Dashboard path defaults to `infrastructure-noc-preview`; creation refuses existing dashboards. The installer does not create or adopt dashboards automatically.
+Use the same URL for every invocation (set `HA_URL` or pass `--url`). The token is prompted without echo or supplied via `HA_TOKEN`. Use HTTPS for non-loopback connections on untrusted networks. The default dashboard path is `infrastructure-noc-preview`. Creation refuses existing dashboards. The installer does not create or adopt dashboards automatically.
 
-## Filters
-
-Copy `config.example.json` to `config.local.json` and edit it, or specify `--config /path/to/file.json` or `NOC_CONFIG`. Both generator and sync use the same local default file. Empty include lists allow all discovered items. Exclusions take precedence. Includes narrow heuristic results, not force discovery of unrelated entities. Section names are case-sensitive; entity patterns use shell-style globs. Invalid config fails closed. An empty result cannot overwrite the dashboard.
+Copy `config.example.json` to `config.local.json`, or specify `--config /path/to/file.json` or `NOC_CONFIG`. Both generator and sync use the same local default file:
 
 ```json
 {"exclude_entities":["sensor.*_debug"],"exclude_sections":[],"include_entities":[],"include_sections":[]}
 ```
 
-## Automatic synchronization
+Invalid config fails closed. Empty discovery cannot overwrite the dashboard.
 
-On the HA host with localhost access, after creating and adopting the default dashboard, run `bash install.sh --systemd`. This refuses an existing service or credential directory. It stores a dedicated admin token in a root-only file and uses systemd LoadCredential. It runs under your normal Linux account. For remote HA or custom dashboard paths, configure the service yourself. Inspect with `systemctl list-timers infrastructure-noc.timer` and `journalctl -u infrastructure-noc.service`.
+After creating and adopting the default dashboard on a Linux HA host with localhost access, enable five-minute synchronization:
 
-Existing deployments: extract the new package into a separate directory and run `bash upgrade-existing.sh /path/to/current/install`. This stops the timer and service, backs up source, copies only release files, runs tests and a dry run. Review before restarting the service and timer. It leaves local filter configuration, credentials, virtualenv and adoption state intact.
+```bash
+bash install.sh --systemd
+systemctl list-timers infrastructure-noc.timer
+journalctl -u infrastructure-noc.service
+```
 
-## Safety and limitations
+The installer refuses existing service or credential directories. It stores a dedicated admin token in a root-only file using systemd LoadCredential and runs under your normal Linux account. For remote HA or custom dashboard paths, configure the service yourself.
 
-Dashboard sync requires explicit adoption of an exact matching preview. It skips unchanged configurations, refuses external edits, saves a local backup before replacing, and verifies the saved configuration. Home Assistant does not offer atomic compare-and-swap here; avoid editing while synchronization runs. Failed writes or verification may require manual recovery. Stop the timer before restoring or editing. Backup format and restore command: `noc.py --path infrastructure-noc-preview --restore /path/to/backup.json --apply --replace`; after restoration the existing ownership baseline may differ, so inspect manually before resuming sync. No automatic root-cause analysis or network topology discovery. Incident cards cover recognized problem/safety, connectivity and HTTP indicators; an empty view is not proof of health. Other unavailable metrics stay in detail views. Discovery is heuristic.
+To upgrade an existing installation, extract the new package into a separate directory and run `bash upgrade-existing.sh /path/to/current/install`. This stops the timer and service, backs up source, copies release files, runs tests and a dry run. Review before restarting the service and timer. Local filters, credentials, virtualenv and adoption state are retained.
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart TD
+  A[Existing Home Assistant monitoring integrations] --> B[States and registries]
+  B --> C[Shared discovery and classification engine]
+  C --> D[Optional filters]
+  D --> E[Native dashboard strategy]
+  D --> F[Standalone dashboard generator]
+  E --> G[Infrastructure NOC views]
+  F --> G
+```
+
+## Privacy, safety and limitations
+
+The integration processes data locally and does not perform active network scans or send telemetry. The native WebSocket endpoint is administrator-only and the integration does not write stored Lovelace configuration. Keep the strategy dashboard admin-only.
+
+Discovery is heuristic and requires existing monitoring entities. It does not collect host metrics directly, discover physical network topology or perform automatic root-cause analysis. Incident indicators are not a complete health guarantee. Other unavailable metrics remain visible in detail views. Newly available states without registry changes may require reopening the dashboard.
+
+The standalone sync requires explicit adoption of an exact matching preview. It skips unchanged configurations, refuses external edits, saves a local backup before replacing and verifies the result. HA does not provide atomic compare-and-swap here; avoid concurrent editing. Failed writes or verification may require manual recovery. Stop the timer before restoring or editing. Restore with `.venv/bin/python noc.py --path infrastructure-noc-preview --restore /path/to/backup.json --apply --replace`; inspect the ownership baseline before resuming synchronization.
+
+## Frequently asked questions
+
+**Does Infrastructure NOC replace Grafana or Uptime Kuma?** No. It organizes monitoring entities already exposed to Home Assistant and can complement dedicated monitoring tools.
+
+**Can I monitor multiple Raspberry Pis, Windows PCs or Docker hosts?** Yes, if their monitoring integrations expose suitable entities in HA. No specific hardware is required.
+
+**Is Infrastructure NOC available in HACS?** The repository is HACS-validated and packaged as a custom integration. Default catalog inclusion and clean installation via HACS/Marketplace remain unconfirmed.
+
+**Why is my device missing?** Check that its monitoring entities exist, are enabled and visible, match discovery heuristics and are not excluded by filters. Reopen the dashboard after changes.
+
+**Can I run native and standalone versions together?** Yes, use separate dashboard URLs. Native generation does not modify the standalone dashboard.
+
+## Related monitoring projects
+
+Optional integrations can provide additional monitoring entities for your Home Assistant infrastructure:
+
+- [Infrastructure HA Monitor](https://github.com/ChristophKomenda/infrastructure-ha-monitor) — host and service monitoring.
+- [Pironman 5 Home Assistant](https://github.com/ChristophKomenda/pironman5-homeassistant-container) — Raspberry Pi hardware diagnostics.
+- [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) — Powerline network monitoring.
+- [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) — Windows monitoring.
+- [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) — Bitcoin node diagnostics.
+
+These are optional, not dependencies.
 
 ## Uninstall
 
-`bash uninstall.sh --confirm` removes the systemd units and local credential file. It intentionally retains the dashboard, source, state and backups. Delete the dashboard through HA Settings if desired and revoke the dedicated token in your HA profile.
+Native: delete the strategy dashboard, remove the JavaScript resource, remove the integration entry, remove the component files through your installation method and restart HA. Standalone: run `bash uninstall.sh --confirm` to remove systemd units and the local credential file. It retains dashboard, source, state and backups. Delete the dashboard through HA Settings if desired and revoke the dedicated token.
 
-## Development and publication
+## Contributing and support
 
-`python -m unittest discover -s tests -v`. CI runs the test matrix, shell syntax checks and dependency audit; a manual workflow produces a ZIP and SHA256 checksum. `bash prepare-repo.sh` copies only allowlisted source into a separate directory and stages it for review. Never publish local previews, tokens, state or backups. See RELEASE_CHECKLIST.md before tagging a stable release.
+Feedback, compatibility reports and contributions are welcome. When reporting an issue, include HA version, installation type and sanitized logs; never share tokens, private entity inventories or backups.
 
-MIT licensed. [Support development](https://github.com/sponsors/ChristophKomenda).
+Run `python -m unittest discover -s tests -v` and `node tests/test_strategy.cjs` for development checks. CI includes Python tests, shell syntax checks, dependency audit, Hassfest, HACS and strategy validation. A manual workflow produces a ZIP and SHA256 checksum. `bash prepare-repo.sh` stages allowlisted source; review before publishing. See [release checklist](RELEASE_CHECKLIST.md), [changelog](CHANGELOG.md) and [security policy](SECURITY.md).
+
+If Infrastructure NOC saves you time, consider [starring the repository](https://github.com/ChristophKomenda/infrastructure-noc) or [supporting development through GitHub Sponsors](https://github.com/sponsors/ChristophKomenda).
+
+## License
+
+[MIT](LICENSE). Community project, not an official Home Assistant Core integration.
