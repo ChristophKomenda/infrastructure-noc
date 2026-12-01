@@ -189,3 +189,31 @@ If Infrastructure NOC saves you time, consider [starring the repository](https:/
 ## License
 
 [MIT](LICENSE). Community project, not an official Home Assistant Core integration.
+
+## WAN Resilience
+
+An additional dashboard view is generated when matching
+WAN resilience monitoring entities are discovered.
+
+Supported monitoring groups:
+
+- Network Resilience
+- WAN Quality
+- WAN History
+- WAN Provider Health
+
+Entities are grouped by device, area and registered
+device identity, preserving multi-node separation.
+
+Both native Home Assistant and standalone CLI discovery
+use the shared dashboard engine.
+
+Missing backup measurements remain unknown and do not
+automatically generate an outage incident.
+
+Route-change SLA duration does not represent total
+internet outage duration.
+
+No direct failover control or API credentials are required.
+
+The view respects existing discovery filters.
