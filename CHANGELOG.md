@@ -1,3 +1,11 @@
+# v1.1.0 (candidate)
+
+- Native read-only HA integration and dashboard strategy.
+- Shared discovery and filtering engine.
+- Config and options flows, English and German translations.
+- HACS manifest and validation workflows.
+- Native runtime and catalog validation pending.
+
 # Changelog
 
 ## 1.0.0 (release candidate)

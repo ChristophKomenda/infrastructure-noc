@@ -11,3 +11,8 @@ backups/
 *.bak
 credentials
 *.token
+
+!hacs.json
+!custom_components/infrastructure_noc/manifest.json
+!custom_components/infrastructure_noc/strings.json
+!custom_components/infrastructure_noc/translations/*.json

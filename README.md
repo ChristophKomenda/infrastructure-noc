@@ -13,9 +13,26 @@ Automatically discover and visualize Home Assistant infrastructure, homelab host
 - Five-minute Linux systemd synchronization, change detection, backups and manual-edit protection.
 - Local processing, no active network scans or telemetry from this tool.
 
-## Requirements and status
+## Native Home Assistant integration (1.1.0 candidate)
 
-Python 3.10+, Home Assistant administrator long-lived access token, and network access to HA. Linux/systemd for automatic scheduling. The CLI may work on other platforms but synchronization uses Linux/POSIX file locks. Tested on Raspberry Pi 5 with Home Assistant Container; HAOS external-host installation, mobile UI and other environments still need validation. This is a release candidate, not an official HA integration or HACS package.
+Home Assistant 2026.5 or newer is the intended minimum. Install as a custom integration repository using HACS on supported older installations, or the Marketplace custom repository mechanism on newer installations where available. Alternatively copy `custom_components/infrastructure_noc` into the HA configuration directory's `custom_components` folder and restart Home Assistant. Add Infrastructure NOC under Settings > Devices & services > Add integration.
+
+Register `/infrastructure_noc/strategy.js` as a JavaScript module in Settings > Dashboards > Resources (advanced mode may be necessary). Reload the browser, create a **new** admin-only dashboard and choose Infrastructure NOC under Community dashboards. If it is not shown, create a blank dashboard and use its raw configuration editor:
+
+```yaml
+strategy:
+  type: custom:infrastructure-noc
+```
+
+The strategy generates views from current registries and states, with no external token or systemd timer. Registry changes regenerate the dashboard on supported HA versions; newly available states without registry changes may require reopening the dashboard. Use view tabs to navigate. Options on the integration allow comma-separated entity glob and section filters; reopen the dashboard after changing options. The native WebSocket endpoint is administrator-only. No stored Lovelace configuration is written by the integration. The standalone dashboard can remain active at its separate URL.
+
+To remove the native integration, delete its strategy dashboard, remove the JavaScript resource, remove the integration entry and restart after removing the component files. Do not remove the standalone installation unless desired.
+
+Native runtime, clean installation, UI and catalog checks are pending. The HACS validation workflow temporarily skips the brands check; a brands submission and full validation are required before requesting catalog inclusion.
+
+## Standalone CLI requirements and status
+
+Python 3.10+, Home Assistant administrator long-lived access token, and network access to HA. Linux/systemd for automatic scheduling. The CLI may work on other platforms but synchronization uses Linux/POSIX file locks. Tested on Raspberry Pi 5 with Home Assistant Container; HAOS external-host installation, mobile UI and other environments still need validation. The standalone CLI is independent of the native integration. Neither is an official HA Core integration.
 
 ## Quick start
 
@@ -58,4 +75,4 @@ Dashboard sync requires explicit adoption of an exact matching preview. It skips
 
 `python -m unittest discover -s tests -v`. CI runs the test matrix, shell syntax checks and dependency audit; a manual workflow produces a ZIP and SHA256 checksum. `bash prepare-repo.sh` copies only allowlisted source into a separate directory and stages it for review. Never publish local previews, tokens, state or backups. See RELEASE_CHECKLIST.md before tagging a stable release.
 
-MIT license proposed for maintainer approval. [Support development](https://github.com/sponsors/ChristophKomenda).
+MIT licensed. [Support development](https://github.com/sponsors/ChristophKomenda).

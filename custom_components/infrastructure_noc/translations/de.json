@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Infrastructure NOC",
+        "description": "Native, schreibgeschützte Infrastruktur-Erkennung aktivieren."
+      }
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Discovery-Filter",
+        "description": "Kommagetrennte Muster. Kategorien: Server, Network, Webservices, Docker. Leer = keine Einschränkung.",
+        "data": {
+          "include_entities": "Entitäten einschließen",
+          "exclude_entities": "Entitäten ausschließen",
+          "include_sections": "Kategorien einschließen",
+          "exclude_sections": "Kategorien ausschließen"
+        }
+      }
+    },
+    "error": {
+      "invalid_filters": "Ungültige Filter."
+    }
+  }
+}
