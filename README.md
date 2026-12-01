@@ -1,5 +1,11 @@
 # Infrastructure NOC
 
+
+[![Open in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=infrastructure-noc&category=integration)
+
+[![Native integration validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml)
+
+
 **Discover. Monitor. Understand.**
 
 Automatically discover and visualize Home Assistant infrastructure, homelab hosts, Docker containers, network devices and webservices with native Lovelace dashboards. No custom frontend cards or mandatory vendor integrations.
@@ -28,7 +34,7 @@ The strategy generates views from current registries and states, with no externa
 
 To remove the native integration, delete its strategy dashboard, remove the JavaScript resource, remove the integration entry and restart after removing the component files. Do not remove the standalone installation unless desired.
 
-Native runtime, clean installation, UI and catalog checks are pending. The HACS validation workflow temporarily skips the brands check; a brands submission and full validation are required before requesting catalog inclusion.
+Native runtime and dashboard rendering have been validated on Home Assistant Container 2026.11.1. Local brand images are included. Clean Marketplace/HACS installation, options flow testing and catalog inclusion remain pending.
 
 ## Standalone CLI requirements and status
 
