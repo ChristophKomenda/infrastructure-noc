@@ -1,3 +1,28 @@
+# v1.2.0-beta.1 - 2026-12-01
+
+## Added
+
+- Dedicated WAN Resilience dashboard view.
+- Automatic WAN monitoring entity discovery.
+- Registered device and multi-node grouping.
+- WAN quality and provider health visibility.
+- Historical route-change SLA sensor visibility.
+- Overview navigation.
+- 12 new regression test methods.
+
+## Improved
+
+- WAN HTTP timing remains network telemetry.
+- Unknown backup values do not create false outages.
+- Hidden and disabled entity handling.
+- Duplicate entity protection.
+- Shared native and CLI dashboard engine.
+
+## Beta limitations
+
+- Live Home Assistant UI validation remains pending.
+- Production deployment remains separate.
+
 # v1.1.0 (candidate)
 
 - Native read-only HA integration and dashboard strategy.
