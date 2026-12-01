@@ -36,7 +36,10 @@ def discover(states, entities, devices, areas):
         metric = words(ent.get('original_name') or ent.get('name') or '')
         combined = metric + ' ' + own
         section = None
-        if re.search(r'\b(docker|containerd|podman)\b', combined + ' ' + context):
+        wan_resilience = is_wan_resilience(own, context)
+        if wan_resilience:
+            section = 'Network'
+        elif re.search(r'\b(docker|containerd|podman)\b', combined + ' ' + context):
             section = 'Docker'
         elif re.search(r'\b(http status|http code|status code|response time|ssl|tls|certificate|https?)\b', combined):
             section = 'Webservices'
@@ -59,8 +62,57 @@ def discover(states, entities, devices, areas):
         problem_on = eid.startswith('binary_sensor.') and attrs.get('device_class') in {'problem','safety'}
         connection_off = eid.startswith('binary_sensor.') and attrs.get('device_class') == 'connectivity'
         http = eid.startswith('sensor.') and bool(re.search(r'\b(http status|http code|status code)\b',own))
-        result.append({'entity_id':eid,'section':section,'device':label,'device_id':ent.get('device_id') or eid,'area':ar.get(ent.get('area_id') or dev.get('area_id'),'Unassigned'),'problem_on':problem_on,'connection_off':connection_off,'http':http})
+        result.append({'entity_id':eid,'section':section,'device':label,'device_id':ent.get('device_id') or eid,'area':ar.get(ent.get('area_id') or dev.get('area_id'),'Unassigned'),'wan_resilience':wan_resilience,'problem_on':problem_on,'connection_off':connection_off,'http':http})
     return result
+
+def is_wan_resilience(own, context):
+    return bool(re.search(
+        r"\b(network resilience|wan quality|wan history|"
+        r"wan provider health|linux dual wan failover)\b",
+        own + " " + context,
+    ))
+
+
+def wan_resilience_cards(items):
+    groups = defaultdict(list)
+
+    for item in items:
+        if not item.get("wan_resilience"):
+            continue
+
+        key = (
+            item["area"],
+            item["device"],
+            item["device_id"],
+        )
+
+        groups[key].append(item["entity_id"])
+
+    if not groups:
+        return []
+
+    cards = [{
+        "type": "markdown",
+        "content": (
+            "## WAN Resilience\n"
+            "WAN state, quality, provider health "
+            "and route-change SLA.\n\n"
+            "Missing backup measurements remain unknown. "
+            "Route-change duration is not total outage duration."
+        ),
+    }]
+
+    for (area, device, _), ids in sorted(groups.items()):
+        ids = sorted(set(ids))
+
+        for start in range(0, len(ids), 20):
+            cards.append(entity_card(
+                f"{device} · {area}",
+                ids[start:start + 20],
+            ))
+
+    return cards
+
 
 def entity_card(title, ids):
     return {'type':'entities','title':title,'show_header_toggle':False,'entities':ids}
@@ -97,5 +149,25 @@ def dashboard(items, path="infrastructure-noc-preview"):
             for start in range(0,len(ids),20):
                 cards.append(entity_card(f'{device} · {area}',ids[start:start+20]))
         add(section,cards)
+    wan_cards = wan_resilience_cards(items)
+
+    if wan_cards:
+        views.append({
+            "title": "WAN Resilience",
+            "path": "wan-resilience",
+            "icon": "mdi:wan",
+            "cards": wan_cards,
+        })
+
+        views[0]["cards"].insert(-1, {
+            "type": "button",
+            "name": "WAN Resilience",
+            "icon": "mdi:wan",
+            "tap_action": {
+                "action": "navigate",
+                "navigation_path": f"/{path}/wan-resilience",
+            },
+        })
+
     add('Incidents',[{'type':'markdown','content':'## Live incident indicators\nUnavailable monitored incident indicators, connectivity failures, problem/safety sensors and detected HTTP status codes above 399. Other unavailable metrics remain visible in their detail views. Empty space means no matching condition is currently active; this is not a full health guarantee.'}]+incident_cards(items))
     return {'title':'Infrastructure NOC','views':views}
