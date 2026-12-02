@@ -14,6 +14,15 @@ Infrastructure NOC is an open-source, self-hosted infrastructure monitoring dash
 
 > Native Home Assistant integration available since v1.1.0. HACS validation passes; default catalog inclusion and clean catalog installation are not yet confirmed.
 
+<!-- ux-guided-entry -->
+## Choose your starting point
+
+- **Existing monitoring entities:** [Installation](#installation).
+- **Preview before changing anything:** [Standalone CLI](#standalone-cli).
+- **Need monitoring data first:** [Related monitoring projects](#related-monitoring-projects).
+
+**First success:** Check that generated views contain the expected devices and metrics. Review discovery filters and [privacy, safety and limitations](#privacy-safety-and-limitations) before applying changes.
+
 ## Why Infrastructure NOC?
 
 As a homelab grows, maintaining dashboards manually becomes repetitive. Infrastructure NOC turns existing Home Assistant monitoring data into a structured Network Operations Center (NOC), grouping metrics by device, area and technical category.
