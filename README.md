@@ -118,6 +118,21 @@ infrastructure health guarantee.
 
 ## Real-world validation
 
+### v1.3.0-rc.2
+
+Native device registry compatibility maintenance release.
+
+- Supports modern Home Assistant device collections.
+- Retains legacy mapping compatibility.
+- Avoids deprecated device registry mapping methods.
+- 135 Python regression tests.
+- No changes to discovery or dashboard presentation.
+
+Runtime validation on Home Assistant 2026.12.0 and
+older supported releases remains a separate release gate.
+
+[Native registry compatibility](docs/native-registry-compatibility.md)
+
 ### v1.3.0-rc.1
 
 Validated against the maintainer's live Raspberry Pi 5
@@ -162,7 +177,7 @@ The Intelligence Dashboard is currently available as
 a release candidate.
 
 For v1.3 features, explicitly select
-[v1.3.0-rc.1](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.3.0-rc.1).
+[v1.3.0-rc.2](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.3.0-rc.2).
 Prereleases may need to be enabled in your installation
 interface.
 

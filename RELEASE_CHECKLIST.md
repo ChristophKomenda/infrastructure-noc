@@ -1,3 +1,16 @@
+# v1.3.0-rc.2 maintenance release
+
+- [x] Device registry deprecation identified in HA 2026.12.0.
+- [x] Modern and legacy collection models covered by tests.
+- [x] 135 regression tests passed on compatibility branch.
+- [ ] Release PR CI and archive validation.
+- [ ] Native runtime validation on HA 2026.12.0.
+- [ ] Verify deprecated mapping warning no longer appears.
+- [ ] Verify native resource registration and WebSocket readiness.
+- [ ] Verify all diagnostic fields and existing registry identities.
+- [ ] Older Home Assistant runtime validation.
+- [ ] Long-term production validation.
+
 # v1.3.0-rc.1 Intelligence Dashboard
 
 ## Release candidate evidence
