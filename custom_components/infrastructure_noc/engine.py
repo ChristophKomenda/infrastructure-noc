@@ -1,6 +1,7 @@
 """Pure discovery and dashboard generation shared with the standalone CLI."""
 import re
 from collections import defaultdict
+from .intelligence import identify_intelligence
 
 SECTIONS = ('Server', 'Network', 'Webservices', 'Docker')
 ICONS = {'Server':'mdi:server','Network':'mdi:lan','Webservices':'mdi:web','Docker':'mdi:docker','Incidents':'mdi:alert-circle-outline','Overview':'mdi:view-dashboard-outline'}
@@ -35,9 +36,16 @@ def discover(states, entities, devices, areas):
         # Registry metric names are less affected by host-name prefixes.
         metric = words(ent.get('original_name') or ent.get('name') or '')
         combined = metric + ' ' + own
+        intelligence = identify_intelligence(ent)
         section = None
         wan_resilience = is_wan_resilience(own, context)
-        if wan_resilience:
+        if intelligence:
+            section = (
+                'Network'
+                if intelligence['provider'] == 'powerline2mqtt'
+                else 'Server'
+            )
+        elif wan_resilience:
             section = 'Network'
         elif re.search(r'\b(docker|containerd|podman)\b', combined + ' ' + context):
             section = 'Docker'
@@ -63,6 +71,8 @@ def discover(states, entities, devices, areas):
         connection_off = eid.startswith('binary_sensor.') and attrs.get('device_class') == 'connectivity'
         http = eid.startswith('sensor.') and bool(re.search(r'\b(http status|http code|status code)\b',own))
         result.append({'entity_id':eid,'section':section,'device':label,'device_id':ent.get('device_id') or eid,'area':ar.get(ent.get('area_id') or dev.get('area_id'),'Unassigned'),'wan_resilience':wan_resilience,'problem_on':problem_on,'connection_off':connection_off,'http':http})
+        if intelligence is not None:
+            result[-1]['intelligence'] = intelligence
     return result
 
 def is_wan_resilience(own, context):
