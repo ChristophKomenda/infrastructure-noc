@@ -2,6 +2,7 @@
 import re
 from collections import defaultdict
 from .intelligence import identify_intelligence
+from .intelligence_cards import intelligence_cards
 
 SECTIONS = ('Server', 'Network', 'Webservices', 'Docker')
 ICONS = {'Server':'mdi:server','Network':'mdi:lan','Webservices':'mdi:web','Docker':'mdi:docker','Incidents':'mdi:alert-circle-outline','Overview':'mdi:view-dashboard-outline'}
@@ -149,6 +150,33 @@ def dashboard(items, path="infrastructure-noc-preview"):
     def add(title,cards):
         views.append({'title':title,'path':title.lower(),'icon':ICONS[title],'cards':cards})
     add('Overview',[{'type':'markdown','content':'# Infrastructure NOC\nHome Assistant · Homelab · Webservices\n\n'+str(len(items))+' discovered entities. Refresh discovery after adding integrations. Live states are updated by Home Assistant.'}]+[{'type':'button','name':s,'icon':ICONS[s],'tap_action':{'action':'navigate','navigation_path':f'/{path}/{s.lower()}'}} for s in active]+[{'type':'button','name':'Incidents','icon':ICONS['Incidents'],'tap_action':{'action':'navigate','navigation_path':f'/{path}/incidents'}}])
+    overview_cards = intelligence_cards(items)
+
+    if overview_cards:
+        views[0]["cards"][1:1] = overview_cards
+
+        views[0]["cards"].insert(
+            -1,
+            {
+                "type": "button",
+                "name": "Intelligence",
+                "icon": "mdi:brain",
+                "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": f"/{path}/intelligence",
+                },
+            },
+        )
+
+        views.append({
+            "title": "Intelligence",
+            "path": "intelligence",
+            "icon": "mdi:brain",
+            "cards": intelligence_cards(
+                items, detail=True
+            ),
+        })
+
     for section in active:
         groups=defaultdict(list)
         for item in items:

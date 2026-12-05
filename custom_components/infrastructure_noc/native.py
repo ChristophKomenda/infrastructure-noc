@@ -10,6 +10,7 @@ from .filters import filter_items, validate_config
 def build(hass, options):
     entities = [dict(entity_id=e.entity_id, device_id=e.device_id, area_id=e.area_id,
                      platform=e.platform, name=e.name, original_name=e.original_name,
+                     unique_id=e.unique_id,
                      disabled_by=e.disabled_by, hidden_by=e.hidden_by)
                 for e in entity_registry.async_get(hass).entities.values()]
     devices = [dict(id=d.id, name=d.name, name_by_user=d.name_by_user,
@@ -20,8 +21,21 @@ def build(hass, options):
     items = filter_items(discover(states, entities, devices, areas), validate_config(dict(options)))
     result = dashboard(items)
     # Native strategy uses view tabs; no hardcoded navigation paths or stored dashboard writes.
-    result["views"][0]["cards"] = [{"type": "markdown", "content":
-        f"# Infrastructure NOC\n{len(items)} discovered entities. Use the view tabs for details. Discovery refreshes when the dashboard regenerates."}]
+    overview = result["views"][0]
+    overview["cards"][0] = {
+        "type": "markdown",
+        "content": (
+            f"# Infrastructure NOC\n"
+            f"{len(items)} discovered entities. "
+            "Use the view tabs for details. "
+            "Discovery refreshes when the dashboard regenerates."
+        ),
+    }
+
+    overview["cards"] = [
+        card for card in overview["cards"]
+        if card.get("tap_action", {}).get("action") != "navigate"
+    ]
     return result
 
 
