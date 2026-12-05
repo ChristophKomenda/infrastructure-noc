@@ -5,6 +5,7 @@ from homeassistant.helpers import area_registry, device_registry, entity_registr
 from . import DOMAIN
 from .engine import discover, dashboard
 from .filters import filter_items, validate_config
+from .registry_compat import iter_device_entries
 
 
 def build(hass, options):
@@ -15,7 +16,9 @@ def build(hass, options):
                 for e in entity_registry.async_get(hass).entities.values()]
     devices = [dict(id=d.id, name=d.name, name_by_user=d.name_by_user,
                     manufacturer=d.manufacturer, model=d.model, area_id=d.area_id)
-               for d in device_registry.async_get(hass).devices.values()]
+               for d in iter_device_entries(
+                   device_registry.async_get(hass).devices
+               )]
     areas = [dict(area_id=a.id, name=a.name) for a in area_registry.async_get(hass).areas.values()]
     states = [dict(entity_id=s.entity_id, attributes=dict(s.attributes)) for s in hass.states.async_all()]
     items = filter_items(discover(states, entities, devices, areas), validate_config(dict(options)))
