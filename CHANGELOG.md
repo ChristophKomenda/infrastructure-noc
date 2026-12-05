@@ -1,3 +1,52 @@
+# v1.3.0-rc.1 - 2026-12-05
+
+## Intelligence Dashboard
+
+**See. Understand. Act.**
+
+### Added
+
+- Stable registry identity-based diagnostic discovery.
+- Infrastructure HA Monitor correlation entity support.
+- Powerline2MQTT intelligence entity support.
+- Independent grouping of multiple Powerline collectors.
+- Live intelligence overview and dedicated detail view.
+- Missing and ambiguous diagnostic field indicators.
+- Prioritized conditional incident cards.
+- Freshness-aware Powerline problem presentation.
+- Separate adaptive baseline learning presentation.
+- Context-specific next checks and provider recommendations.
+- 79 additional Python regression test methods.
+- Intelligence documentation and release validation evidence.
+
+### Fixed
+
+- Native discovery now forwards registry unique IDs.
+- Native strategy preserves intelligence overview cards.
+- Duplicate generic Powerline problem indicators avoided.
+- Upgrade and source packaging include intelligence modules.
+
+### Validated
+
+- 124 Python regression tests.
+- JavaScript strategy tests.
+- 558 live infrastructure entity references.
+- Both supported diagnostic providers.
+- All 16 expected diagnostic fields.
+- Eight generated dashboard views.
+- Existing six dashboard view paths preserved.
+- Separate review dashboard successfully saved.
+- Three existing dashboard configurations preserved.
+
+### Release candidate limitations
+
+- Updated native integration runtime validation pending.
+- Cross-device browser rendering validation pending.
+- Clean installation and long-term validation pending.
+- No direct consumption of full MQTT diagnostic contracts.
+- No new root-cause analysis or automatic remediation.
+- Production upgrades are performed separately.
+
 # v1.2.0-beta.1 - 2026-12-01
 
 ## Added

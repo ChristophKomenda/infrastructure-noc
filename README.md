@@ -2,11 +2,32 @@
   <img src="custom_components/infrastructure_noc/brand/icon.png" width="96" alt="Infrastructure NOC network monitoring icon">
 </p>
 
-# Infrastructure NOC — Automatic Home Assistant & Homelab Monitoring Dashboard
+# Infrastructure NOC — Intelligent Infrastructure Monitoring Dashboard for Home Assistant
 
-**Your infrastructure. Automatically discovered.**
+**See. Understand. Act.**
 
-Infrastructure NOC is an open-source, self-hosted infrastructure monitoring dashboard for Home Assistant. Automatically organize existing server, Docker, network and webservice monitoring entities into native Lovelace views — without building every card yourself.
+**Local by design. Clarity before action.**
+
+Infrastructure NOC is an open-source, self-hosted
+Network Operations Center (NOC) for Home Assistant.
+
+Automatically organize existing infrastructure monitoring
+entities, understand reported diagnostic conditions and
+identify relevant next steps without building every
+dashboard card yourself.
+
+- **See:** Discover servers, networks, Docker containers
+  and webservices automatically.
+- **Understand:** Review live infrastructure health,
+  provider diagnostics and observation freshness.
+- **Act:** Focus on prioritized incidents and relevant
+  recommendations.
+
+Built for Home Assistant users, homelab operators,
+Raspberry Pi environments and self-hosted infrastructure.
+
+No additional monitoring broker, SDK, cloud account or
+custom frontend card dependency is introduced by the NOC.
 
 [![Release](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-noc)](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) [![Native validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml) [![CLI validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -23,6 +44,31 @@ Infrastructure NOC is an open-source, self-hosted infrastructure monitoring dash
 
 **First success:** Check that generated views contain the expected devices and metrics. Review discovery filters and [privacy, safety and limitations](#privacy-safety-and-limitations) before applying changes.
 
+## Infrastructure Intelligence
+
+Infrastructure NOC v1.3 introduces a shared intelligence
+presentation layer for supported monitoring providers.
+
+| Provider | Diagnostic capabilities |
+| --- | --- |
+| Infrastructure HA Monitor | Distributed infrastructure classifications, agent status and snapshot age |
+| Powerline2MQTT | Adaptive link assessment, suspected degradation, adapter stability and recommendations |
+
+Supported diagnostic entities are identified through
+stable MQTT registry identities rather than their
+display names.
+
+Renamed entities remain recognizable. Unknown, unavailable
+and learning states remain distinct from healthy conditions.
+
+The NOC presents existing provider assessments. It does
+not independently establish root causes or perform
+automatic remediation.
+
+[Explore Intelligence Discovery](docs/intelligence-discovery.md)
+· [Intelligence Dashboard](docs/intelligence-dashboard.md)
+· [Incident Center](docs/incident-center.md)
+
 ## Why Infrastructure NOC?
 
 As a homelab grows, maintaining dashboards manually becomes repetitive. Infrastructure NOC turns existing Home Assistant monitoring data into a structured Network Operations Center (NOC), grouping metrics by device, area and technical category.
@@ -37,22 +83,91 @@ No mandatory vendor integrations, custom frontend cards or active network scans.
 
 | View | What you can monitor, when corresponding entities exist |
 | --- | --- |
-| Overview | Discovery summary and navigation through view tabs |
+| Overview | Discovery summary, live provider health and navigation |
+| Intelligence | Diagnostic classifications, observation quality and available recommendations |
 | Server | CPU, memory, storage, temperature and host diagnostics |
 | Network | Connectivity, WAN failover, DNS, latency and Powerline metrics |
 | Webservices | HTTP status, response times and certificate indicators |
 | Docker | Container state, restart counts and related metrics |
-| Incidents | Recognized problem, safety, connectivity and HTTP failure indicators |
+| WAN Resilience | WAN quality, failover history and provider health |
+| Incidents | Prioritized provider diagnostics and existing problem, connectivity and HTTP indicators |
 
 Discovery uses Home Assistant states and entity, device and area registries. Integration-aware heuristic classification and optional filters help reduce irrelevant information. Native views regenerate when the strategy runs; live entity states update through Home Assistant.
 
+## Prioritized Incident Center
+
+Focus on the relevant observation before investigating
+individual measurements.
+
+| Priority | Interpretation |
+| --- | --- |
+| P1 | Critical infrastructure classification |
+| P2 | Degraded or suspected conditions |
+| P3 | Observation unavailable |
+| Information | Learning and advisory information |
+
+Powerline problem and learning cards require fresh
+diagnostic observations. Learning is not presented as
+a confirmed problem.
+
+Generic incident indicators remain available.
+
+Priorities are presentation guidance, not new technical
+diagnoses. An empty incident view is not a complete
+infrastructure health guarantee.
+
 ## Real-world validation
+
+### v1.3.0-rc.1
+
+Validated against the maintainer's live Raspberry Pi 5
+and Home Assistant Container infrastructure.
+
+| Validation metric | Result |
+| --- | ---: |
+| Home Assistant states evaluated | 1,454 |
+| Registry entities | 1,724 |
+| Registry devices | 134 |
+| Automatically discovered infrastructure entities | 558 |
+| Recognized intelligence providers | 2 |
+| Resolved diagnostic fields | 16 / 16 |
+| Missing entity references | 0 |
+| Generated dashboard views | 8 |
+| Existing dashboard view paths preserved | 6 / 6 |
+| Configured top-level cards | 144 |
+| Conditional incident cards | 53 |
+| Python regression tests | 124 / 124 |
+
+The candidate configuration was successfully saved into
+a separate Home Assistant review dashboard. All three
+existing NOC dashboard configurations remained unchanged
+during validation.
+
+These are installation-specific validation results,
+not universal performance benchmarks.
+
+Browser rendering across devices and themes, updated
+native integration runtime, clean installation and
+long-term operation remain release-candidate gates.
+
+### Earlier releases
 
 Tested on Raspberry Pi 5 with Home Assistant Container 2026.11.1. In the maintainer's installation, 1,337 HA states were evaluated and 441 infrastructure entities discovered after classification improvements. The standalone dashboard decreased from 517 to 100 cards (80.7% fewer); incident cards decreased from 456 to 47 (89.7% fewer). The native API generated six views and 95 cards. These are installation-specific results, not measured rendering-speed gains or universal benchmarks.
 
 v1.1.0 passed 33 Python unit tests, JavaScript strategy tests, Hassfest and HACS validation without exclusions. Native dashboard rendering was checked in the maintainer's browser. Options flow, clean HACS/Marketplace installation and HAOS runtime still need practical validation.
 
 ## Installation
+
+The Intelligence Dashboard is currently available as
+a release candidate.
+
+For v1.3 features, explicitly select
+[v1.3.0-rc.1](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.3.0-rc.1).
+Prereleases may need to be enabled in your installation
+interface.
+
+Existing stable releases remain available.
+
 
 ### Choose your installation method
 
@@ -194,6 +309,23 @@ Feedback, compatibility reports and contributions are welcome. When reporting an
 Run `python -m unittest discover -s tests -v` and `node tests/test_strategy.cjs` for development checks. CI includes Python tests, shell syntax checks, dependency audit, Hassfest, HACS and strategy validation. A manual workflow produces a ZIP and SHA256 checksum. `bash prepare-repo.sh` stages allowlisted source; review before publishing. See [release checklist](RELEASE_CHECKLIST.md), [changelog](CHANGELOG.md) and [security policy](SECURITY.md).
 
 If Infrastructure NOC saves you time, consider [starring the repository](https://github.com/ChristophKomenda/infrastructure-noc) or [supporting development through GitHub Sponsors](https://github.com/sponsors/ChristophKomenda).
+
+## Intelligence interpretation and limitations
+
+Infrastructure NOC does not consume the full versioned
+MQTT diagnostic reports directly.
+
+Correlation confirmation and detailed diagnostic evidence
+are not inferred when corresponding Home Assistant
+entities do not exist.
+
+Discovery coverage is distinct from measurement
+freshness. Powerline PHY estimates are not measured
+application throughput.
+
+No diagnostic action automatically changes network
+configuration, hardware settings or Home Assistant
+automations.
 
 ## License
 
