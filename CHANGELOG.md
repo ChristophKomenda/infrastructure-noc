@@ -1,3 +1,39 @@
+# v1.3.0-rc.2 - 2026-12-05
+
+## Native Compatibility & Reliability
+
+### Fixed
+
+- Support modern Home Assistant device registry collections.
+- Avoid deprecated device registry mapping methods.
+- Retain compatibility with legacy mapping-based registries.
+- Include registry compatibility documentation in packaging.
+
+### Validation
+
+- 11 additional registry compatibility tests.
+- 135 total Python regression tests.
+- JavaScript strategy validation.
+- Python compilation and dependency checks.
+
+### Compatibility
+
+Home Assistant 2026.12.0 reports deprecated device registry
+mapping access. The deprecated interface is scheduled for
+removal in Home Assistant 2027.9.
+
+The compatibility implementation does not modify existing
+registry identities, dashboard configuration or discovery
+filters.
+
+### Release candidate limitations
+
+- Actual native runtime validation remains pending.
+- Older Home Assistant runtime compatibility remains pending.
+- Deployment readiness improvements are validated separately.
+- No new dashboard features or diagnostic classifications.
+- No automatic production deployment.
+
 # v1.3.0-rc.1 - 2026-12-05
 
 ## Intelligence Dashboard
