@@ -3,6 +3,10 @@ import re
 from collections import defaultdict
 from .intelligence import identify_intelligence
 from .intelligence_cards import intelligence_cards
+from .incident_center import (
+    prioritized_incident_cards,
+    covered_powerline_problem_entities,
+)
 
 SECTIONS = ('Server', 'Network', 'Webservices', 'Docker')
 ICONS = {'Server':'mdi:server','Network':'mdi:lan','Webservices':'mdi:web','Docker':'mdi:docker','Incidents':'mdi:alert-circle-outline','Overview':'mdi:view-dashboard-outline'}
@@ -130,8 +134,11 @@ def entity_card(title, ids):
 
 def incident_cards(items):
     cards=[]
+    covered = covered_powerline_problem_entities(items)
     for item in items:
         eid=item['entity_id']
+        if eid in covered:
+            continue
         if not any(item[k] for k in ('problem_on','connection_off','http')):
             continue
         conditions=[{'condition':'state','entity':eid,'state':'unavailable'}]
@@ -207,5 +214,7 @@ def dashboard(items, path="infrastructure-noc-preview"):
             },
         })
 
-    add('Incidents',[{'type':'markdown','content':'## Live incident indicators\nUnavailable monitored incident indicators, connectivity failures, problem/safety sensors and detected HTTP status codes above 399. Other unavailable metrics remain visible in their detail views. Empty space means no matching condition is currently active; this is not a full health guarantee.'}]+incident_cards(items))
+    priority_cards = prioritized_incident_cards(items)
+
+    add('Incidents',[{'type':'markdown','content':'## Live incident indicators\nUnavailable monitored incident indicators, connectivity failures, problem/safety sensors and detected HTTP status codes above 399. Other unavailable metrics remain visible in their detail views. Empty space means no matching condition is currently active; this is not a full health guarantee.'}]+priority_cards+incident_cards(items))
     return {'title':'Infrastructure NOC','views':views}
