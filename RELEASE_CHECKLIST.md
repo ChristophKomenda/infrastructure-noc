@@ -1,3 +1,28 @@
+# v1.3.0-rc.1 Intelligence Dashboard
+
+## Release candidate evidence
+
+- [x] Feature PRs merged.
+- [x] 124 Python regression tests passed at feature freeze.
+- [x] JavaScript strategy tests passed.
+- [x] Both live diagnostic providers discovered.
+- [x] All 16 diagnostic fields resolved.
+- [x] All 558 live entity references resolved.
+- [x] Existing six dashboard view paths preserved.
+- [x] Separate eight-view review dashboard saved.
+- [x] Three existing dashboard configurations preserved.
+- [ ] Release PR CI and release package validation.
+- [ ] Updated native integration runtime validation.
+- [ ] Browser rendering across desktop and mobile.
+- [ ] Classic synchronization upgrade and ownership validation.
+- [ ] Clean installation and long-term validation.
+
+Release-candidate publication does not imply completion
+of the remaining stable release gates.
+
+The native integration is HACS-validated as a custom
+integration. Default catalog inclusion remains unconfirmed.
+
 # Stable release gates
 
 - [ ] Final source update on existing Pi, dry-run, unchanged reconciliation and timer verification.
@@ -9,7 +34,7 @@
 - [ ] Private GitHub repo, CI and package workflow pass; review checksum and artifact.
 - [ ] Publish repository and stable v1.0.0 only after maintainer approval and applicable gates pass.
 
-HACS is not supported in this candidate and is not required for the CLI release.
+Historical CLI-only releases did not require HACS.
 
 ## Native 1.1.0 gates
 
