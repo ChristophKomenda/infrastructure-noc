@@ -1,49 +1,45 @@
-<!-- ux-product-landing-page -->
+<!-- ux-global-portability-rc2 -->
 
 # Infrastructure NOC
 
-<p align="left">
-  <img src="custom_components/infrastructure_noc/brand/icon.png" width="64" alt="Infrastructure NOC">
-</p>
+<img align="right" src="custom_components/infrastructure_noc/brand/icon.png" width="72" alt="Infrastructure NOC">
 
 **Infrastructure & Security Observability for Home Assistant**
 
-[![Stable release](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-noc?label=stable)](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) [![Native validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml) [![CLI validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Security preview](https://img.shields.io/badge/Preview-v1.4.0--rc.1-555555)](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.1)
+[![Stable release](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-noc?label=stable)](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest)
+[![Global Portability preview](https://img.shields.io/badge/Preview-v1.4.0--rc.2-555555)](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2)
+[![Native validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml)
+[![CLI validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Your entire infrastructure. One intelligent overview.
+## Your infrastructure. One intelligent overview.
 
-Turn existing Home Assistant monitoring entities into a
-**unified infrastructure and security dashboard**
-— without building every card yourself.
+Automatically turn existing Home Assistant monitoring
+entities into a **unified infrastructure and security
+dashboard** — without building every card yourself.
 
 **See what changed. Understand what matters.
 Know what to check next.**
 
-- **See** — Automatically discover existing monitoring entities.
-- **Understand** — Review provider diagnostics and observation freshness.
-- **Act** — Focus on prioritized observations and relevant next steps.
-
 **[Get started →](#installation)** ·
-[Latest stable release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) ·
-[Security preview](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.1)
+[Stable release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) ·
+[Global Portability preview](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2)
 
-**Local by design. Open source. No cloud required.**
-
-### Validated on real infrastructure
-
-| 612 entities | 9 views | 153/153 tests |
+| **622 entities** | **9 dashboard views** | **195/195 tests** |
 | :---: | :---: | :---: |
-| Discovered infrastructure entities | Generated dashboard views | Passed Python regression tests |
+| Discovered | Generated | Passed |
 
-[Explore the validation evidence](docs/security-validation-v140.md)
+*Recorded RC.2 validation results from a real installation.
+[Explore the evidence](#real-world-validation).*
 
-*Recorded v1.4.0-rc.1 results from the maintainer's
-installation, including two physical Linux collectors
-and 38 resolved firewall metrics.*
+**Universal by design. Configurable by choice. Local by default.**
 
-> **Release status:** Security Observability is available
-> in [v1.4.0-rc.1](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.1).
-> Existing stable releases remain available.
+No mandatory vendor integrations, cloud account
+or custom frontend card dependency.
+
+> **Latest preview:** v1.4.0-rc.2 — Global Portability
+> introduces neutral discovery defaults and improved
+> metric classification alongside Security Observability.
 > HACS validation passes; default catalog inclusion
 > and clean catalog installation remain unconfirmed.
 
@@ -55,6 +51,7 @@ and 38 resolved firewall metrics.*
 | **Explore before applying changes** | [Standalone CLI](#standalone-cli) |
 | **Monitor firewall and SSH observations** | [Security Observability](#security-observability) |
 | **Understand diagnostic capabilities** | [Infrastructure Intelligence](#infrastructure-intelligence) |
+| **Customize discovery for my installation** | [Discovery filters](#configure-discovery-filters) |
 | **Add missing monitoring sources** | [Related monitoring projects](#related-monitoring-projects) |
 
 **Your first success:** Open the generated dashboard
@@ -119,13 +116,41 @@ The NOC presents existing provider assessments.
 It does not establish new root causes or perform
 automatic remediation.
 
+## Your setup. Your rules.
+
+Infrastructure NOC is designed for independent
+Home Assistant installations, not one particular
+hardware configuration.
+
+| Product principle | What it means for you |
+| --- | --- |
+| **Vendor independence** | No mandatory monitoring vendor |
+| **Installation independence** | No dependency on the maintainer's personal infrastructure |
+| **Neutral defaults** | All six discovery filters default to empty in RC.2 |
+| **Configurable discovery** | Control entity, section, platform and context exclusions |
+| **Semantic classification** | Improved separation of runtime metrics from unrelated statistics |
+| **Backward compatibility** | Existing filter configurations remain valid |
+
+**Your infrastructure determines your dashboard.**
+
+Discovery remains heuristic and depends on the
+monitoring entities available in Home Assistant.
+
+Existing installations may discover additional
+entities after upgrading to RC.2.
+
+[Global Portability principles](PORTABILITY.md) ·
+[Discovery configuration and migration](docs/configurable-discovery.md)
+
 ## Security Observability
 
 **Know when selected security configuration
 observations change.**
 
-Available in
-[v1.4.0-rc.1](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.1).
+Introduced in
+[v1.4.0-rc.1](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.1)
+and retained in the current
+[v1.4.0-rc.2 preview](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2).
 
 Connect the optional
 [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor)
@@ -157,16 +182,16 @@ firewall rule changes or automatic remediation.
 ### 1. Choose your release
 
 - **[Latest stable release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest)** — for users who prefer the existing stable release channel.
-- **[v1.4.0-rc.1 Security Observability](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.1)** — for users who want to evaluate the new Security view and Intelligence provider.
+- **[v1.4.0-rc.2 Global Portability](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2)** — evaluate Security Observability, neutral discovery defaults, configurable exclusions and improved metric classification.
 
 Prereleases may need to be enabled in your installation
 interface.
 
-Review the [release validation and limitations](docs/security-validation-v140.md)
-before selecting the Security preview.
+Review the [RC.2 release validation and limitations](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2)
+and the [discovery migration guide](docs/configurable-discovery.md)
+before selecting the preview.
 
 ### 2. Choose your installation path
-
 
 **Compare installation methods**
 
@@ -208,7 +233,7 @@ Open the dashboard and use its view tabs.
 
 **First success:** Your existing monitoring entities appear in the relevant dashboard views.
 
- No external token or timer is required. Keep any existing standalone dashboard at a different URL.
+No external token or timer is required. Keep any existing standalone dashboard at a different URL.
 
 ### Configure discovery filters
 
@@ -409,12 +434,50 @@ Optional integrations can provide additional monitoring entities for your Home A
 - [Powerline2MQTT](https://github.com/ChristophKomenda/powerline2mqtt) — Powerline network monitoring.
 - [Windows2MQTT](https://github.com/ChristophKomenda/windows2mqtt) — Windows monitoring.
 - [Bitcoin Node Monitor](https://github.com/ChristophKomenda/bitcoin-node-monitor) — Bitcoin node diagnostics.
-
 - [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor) — selected firewall, SSH, Docker and configuration drift observations.
 
 These are optional, not dependencies.
 
 ## Real-world validation
+
+### v1.4.0-rc.2 — Global Portability
+
+Validated using the same read-only snapshot from
+the maintainer's Home Assistant infrastructure.
+
+| Validation metric | Result |
+| --- | ---: |
+| Python regression tests | **195/195** |
+| Additional tests since RC.1 | **42** |
+| Global Portability tests | **25/25** |
+| Semantic classification tests | **17/17** |
+| Neutral discovery entities | **622** |
+| Existing entities retained | **612/612** |
+| Existing classifications changed | **0** |
+| Repository statistic false positives removed | **4** |
+| Dashboard views retained | **9/9** |
+| Diagnostic provider groups retained | **4/4** |
+| Missing dashboard references | **0** |
+
+The optional legacy configuration reproduced the
+RC.1 dashboard configuration exactly.
+
+Published release artifacts and SHA256 checksums
+were verified.
+
+These are installation-specific validation results,
+not universal performance benchmarks.
+
+Native options-flow runtime, broader Home Assistant
+compatibility, browser rendering, multilingual
+classification and actual upgrade execution remain
+separate validation areas.
+
+[Explore RC.2 release evidence](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2)
+
+
+<details>
+<summary><strong>Earlier releases and historical validation evidence</strong></summary>
 
 ### v1.4.0-rc.1 — Security Observability
 
@@ -448,8 +511,7 @@ remain separate validation gates.
 
 [Detailed validation and limitations](docs/security-validation-v140.md)
 
-<details>
-<summary><strong>Earlier releases and historical validation evidence</strong></summary>
+
 
 
 ### v1.3.0-rc.2
@@ -548,13 +610,31 @@ automations.
 
 Native: delete the strategy dashboard, remove the JavaScript resource, remove the integration entry, remove the component files through your installation method and restart HA. Standalone: run `bash uninstall.sh --confirm` to remove systemd units and the local credential file. It retains dashboard, source, state and backups. Delete the dashboard through HA Settings if desired and revoke the dedicated token.
 
+## Built with community feedback
+
+Infrastructure NOC improves through real-world
+usage, constructive feedback and transparent
+technical validation.
+
+Special thanks to **[@fidpa](https://github.com/fidpa)**
+for identifying installation-specific discovery
+restrictions in
+[issue #6](https://github.com/ChristophKomenda/infrastructure-noc/issues/6).
+
+This feedback inspired the Global Portability
+initiative, configurable discovery exclusions,
+semantic classification improvements and
+42 additional regression tests.
+
+[Community issue](https://github.com/ChristophKomenda/infrastructure-noc/issues/6)
+· [Implementation PR](https://github.com/ChristophKomenda/infrastructure-noc/pull/15)
+· [Release acknowledgement](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2)
+
 ## Contributing and support
 
 Feedback, compatibility reports and contributions are welcome. When reporting an issue, include HA version, installation type and sanitized logs; never share tokens, private entity inventories or backups.
 
 Run `python -m unittest discover -s tests -v` and `node tests/test_strategy.cjs` for development checks. CI includes Python tests, shell syntax checks, dependency audit, Hassfest, HACS and strategy validation. A manual workflow produces a ZIP and SHA256 checksum. `bash prepare-repo.sh` stages allowlisted source; review before publishing. See [release checklist](RELEASE_CHECKLIST.md), [changelog](CHANGELOG.md) and [security policy](SECURITY.md).
-
-If Infrastructure NOC saves you time, consider [starring the repository](https://github.com/ChristophKomenda/infrastructure-noc) or [supporting development through GitHub Sponsors](https://github.com/sponsors/ChristophKomenda).
 
 ### Help improve Infrastructure NOC
 
@@ -574,4 +654,4 @@ discover the project.
 
 **See. Understand. Act.**
 
-*Local by design. Clarity before action.*
+*Universal by design. Configurable by choice. Local by default.*
