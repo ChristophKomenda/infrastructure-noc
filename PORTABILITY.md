@@ -85,3 +85,25 @@ Physical compatibility claims require runtime evidence.
 
 Portability improvements in v1.4.0-rc.2 were
 motivated by feedback from @fidpa in issue #6.
+
+
+## Semantic classification quality
+
+Metric identity should take precedence over unrelated
+infrastructure terminology inherited from contextual
+metadata.
+
+Recognized repository audience statistics must not
+be classified as container runtime observations.
+
+Explicitly named container CPU and memory metrics
+take precedence over generic server classification.
+
+Explicit diagnostic provider identities retain precedence.
+
+Semantic safeguards must be platform-independent,
+narrowly scoped and covered by positive and negative
+regression tests.
+
+Classification remains heuristic. Ambiguous metrics
+may require additional review or user-defined filters.

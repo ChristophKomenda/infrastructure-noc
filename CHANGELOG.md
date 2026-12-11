@@ -1,5 +1,11 @@
 # v1.4.0-rc.2 - Global Portability
 
+- Prevent recognized repository audience statistics
+  from becoming infrastructure runtime observations.
+- Prioritize explicit container resource metrics over
+  generic server resource classification.
+- Extend positive and negative semantic regression tests.
+
 - Remove installation-specific discovery exclusions.
 - Introduce neutral, optional platform and context filters.
 - Preserve existing entity and section filter semantics.

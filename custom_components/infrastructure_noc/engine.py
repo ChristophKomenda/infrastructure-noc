@@ -24,6 +24,26 @@ ALLOWED = {'sensor','binary_sensor','update'}
 def words(value):
     return re.sub(r'[^a-z0-9]+',' ',str(value or '').lower()).strip()
 
+
+def is_repository_statistic(metric):
+    """Recognize repository audience statistics by metric identity.
+
+    Do not exclude platforms, manufacturers or device names.
+    Match complete metric names rather than arbitrary context.
+    """
+
+    return bool(re.fullmatch(
+        r"(?:"
+        r"clones|unique clones|unique cloners|"
+        r"views|unique views|visitors|unique visitors|"
+        r"repository stars|repository forks|"
+        r"repository downloads"
+        r")"
+        r"(?: (?:last )?\d+ days?)?",
+        metric,
+    ))
+
+
 def discover(states, entities, devices, areas):
     er = {x['entity_id']:x for x in entities}
     dr = {x['id']:x for x in devices}
@@ -43,6 +63,14 @@ def discover(states, entities, devices, areas):
         metric = words(ent.get('original_name') or ent.get('name') or '')
         combined = metric + ' ' + own
         intelligence = identify_intelligence(ent)
+
+        # Explicit diagnostic identities take precedence.
+        # Repository statistics must not become infrastructure
+        # metrics merely because a repository name contains
+        # infrastructure-related terminology.
+        if intelligence is None and is_repository_statistic(metric):
+            continue
+
         section = None
         wan_resilience = is_wan_resilience(own, context)
         if intelligence:
@@ -55,6 +83,14 @@ def discover(states, entities, devices, areas):
             )
         elif wan_resilience:
             section = 'Network'
+        elif re.fullmatch(
+            r"containers? (?:cpu|processor|memory|ram)"
+            r"(?: [a-z0-9]+)*",
+            metric,
+        ):
+            # Explicit container resource metrics take
+            # precedence over generic server metrics.
+            section = 'Docker'
         elif re.search(r'\b(docker|containerd|podman)\b', combined + ' ' + context):
             section = 'Docker'
         elif re.search(r'\b(http status|http code|status code|response time|ssl|tls|certificate|https?)\b', combined):
