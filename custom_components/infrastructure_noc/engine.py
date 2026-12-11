@@ -39,8 +39,6 @@ def discover(states, entities, devices, areas):
         own = words(' '.join(str(v or '') for v in (eid,attrs.get('friendly_name'),ent.get('name'),ent.get('original_name'))))
         context = words(' '.join(str(v or '') for v in (label,dev.get('manufacturer'),dev.get('model'),ent.get('platform'))))
         platform = ent.get('platform', '')
-        if platform in {'github_traffic', 'marketplace', 'weishaupt_wtc_lan'} or re.search(r'\b(hame energy|jpls|github traffic)\b', context):
-            continue
         # Registry metric names are less affected by host-name prefixes.
         metric = words(ent.get('original_name') or ent.get('name') or '')
         combined = metric + ' ' + own
@@ -81,6 +79,8 @@ def discover(states, entities, devices, areas):
         connection_off = eid.startswith('binary_sensor.') and attrs.get('device_class') == 'connectivity'
         http = eid.startswith('sensor.') and bool(re.search(r'\b(http status|http code|status code)\b',own))
         result.append({'entity_id':eid,'section':section,'device':label,'device_id':ent.get('device_id') or eid,'area':ar.get(ent.get('area_id') or dev.get('area_id'),'Unassigned'),'wan_resilience':wan_resilience,'problem_on':problem_on,'connection_off':connection_off,'http':http})
+        result[-1]['platform'] = platform or ''
+        result[-1]['context'] = context
         if intelligence is not None:
             result[-1]['intelligence'] = intelligence
     return result

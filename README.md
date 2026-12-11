@@ -212,6 +212,20 @@ Open the dashboard and use its view tabs.
 
 ### Configure discovery filters
 
+**Global Portability (v1.4.0-rc.2):**
+Installation-specific exclusions are configurable,
+not hardcoded.
+
+New optional platform and context exclusions
+default to empty.
+
+Existing configurations remain supported.
+Discovery coverage may change after upgrading.
+
+[Filter reference and migration](docs/configurable-discovery.md)
+· [Global Portability principles](PORTABILITY.md)
+
+
 Open the integration's options in Devices & services. Enter comma-separated entity glob patterns or section names. For example, include sections `Server, Docker` or exclude entities matching `sensor.*_debug`. Empty includes allow all discovered items. Exclusions win; includes narrow heuristic results rather than forcing unrelated entities into discovery. Section names are case-sensitive. Reopen the dashboard after changing options.
 
 ### Standalone CLI

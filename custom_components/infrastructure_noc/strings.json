@@ -14,12 +14,14 @@
     "step": {
       "init": {
         "title": "Discovery filters",
-        "description": "Comma-separated patterns. Sections: Server, Network, Webservices, Docker. Empty = no restriction.",
+        "description": "Comma-separated filters. Sections: Server, Network, Webservices, Docker, Security. Platforms support glob patterns. Contexts match normalized word phrases. Empty = no restriction.",
         "data": {
           "include_entities": "Include entity patterns",
           "exclude_entities": "Exclude entity patterns",
           "include_sections": "Include sections",
-          "exclude_sections": "Exclude sections"
+          "exclude_sections": "Exclude sections",
+          "exclude_platforms": "Exclude integration platforms",
+          "exclude_contexts": "Exclude device and integration contexts"
         }
       }
     },

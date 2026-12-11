@@ -1,3 +1,19 @@
+# v1.4.0-rc.2 Global Portability
+
+- [x] Static baseline portability audit executed.
+- [x] Installation-specific exclusion block removed.
+- [x] Neutral optional filters implemented.
+- [x] Existing filter configuration supported.
+- [x] Portability policy documented.
+- [x] Synthetic portability regression passed.
+- [ ] Final source audit and classification.
+- [ ] GitHub CI, HACS and Hassfest.
+- [ ] Live default versus legacy discovery comparison.
+- [ ] Review newly discovered entities for false positives.
+- [ ] Native options runtime validation.
+- [ ] Release artifacts verified.
+- [ ] Release candidate published.
+
 # v1.4.0-rc.1 Security Observability
 
 - [x] 153 Python regression tests passed.

@@ -11,10 +11,10 @@ class Quality(unittest.TestCase):
         self.assertEqual(self.classify('sensor.webserver_pi_cloudflare_edge_tcp_latency','Webserver Pi Cloudflare Edge'),'Network')
     def test_docker(self):
         self.assertEqual(self.classify('sensor.webserver_pi_docker_cloudflared_running','Webserver Pi cloudflared'),'Docker')
-    def test_exclusion(self):
-        self.assertIsNone(self.classify('sensor.github_container_views','GitHub Traffic','github_traffic'))
-        self.assertIsNone(self.classify('sensor.network_address','Heating','weishaupt_wtc_lan'))
-        self.assertIsNone(self.classify('sensor.network_address','HAME Energy JPLS'))
+    def test_portable_discovery(self):
+        self.assertEqual(self.classify('sensor.endpoint_http_status','Generic Endpoint','github_traffic'), 'Webservices')
+        self.assertEqual(self.classify('sensor.network_address','Heating','weishaupt_wtc_lan'), 'Network')
+        self.assertEqual(self.classify('sensor.network_address','HAME Energy JPLS'), 'Network')
     def test_http(self):
         self.assertEqual(self.classify('sensor.webserver_pi_http_status','Webserver Pi'),'Webservices')
     def test_incident_limit(self):
