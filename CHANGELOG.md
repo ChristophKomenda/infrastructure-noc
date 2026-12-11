@@ -1,6 +1,6 @@
 # v1.3.0-rc.2 - 2026-12-05
 
-## 1.4.0 - Security Observability (development)
+## 1.4.0-rc.1 - Security Observability
 
 - Optional Linux Firewall Monitor provider discovery.
 - Support for all 19 raw collector metrics.

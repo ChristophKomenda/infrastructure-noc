@@ -46,10 +46,26 @@ custom frontend card dependency is introduced by the NOC.
 
 ## Security Observability
 
+[Explore v1.4.0-rc.1](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.1)
+
+**Physical multi-host discovery validated.**
+
+| Validation metric | Result |
+| --- | ---: |
+| Physical Linux collectors | 2 |
+| Firewall metrics resolved | 38/38 |
+| Discovered infrastructure entities | 612 |
+| Generated dashboard views | 9 |
+| Missing entity references | 0 |
+| Python regression tests | 153/153 |
+
+[Detailed validation and limitations](docs/security-validation-v140.md)
+
+
 **Understand infrastructure security posture without
 changing firewall rules.**
 
-The v1.4.0 development target introduces optional
+The v1.4.0 release candidate introduces optional
 [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor)
 support.
 
