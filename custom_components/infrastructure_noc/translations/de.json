@@ -14,12 +14,14 @@
     "step": {
       "init": {
         "title": "Discovery-Filter",
-        "description": "Kommagetrennte Muster. Kategorien: Server, Network, Webservices, Docker. Leer = keine Einschränkung.",
+        "description": "Kommagetrennte Filter. Kategorien: Server, Network, Webservices, Docker, Security. Plattformen: Glob-Muster. Kontexte: normalisierte Wortfolgen. Leer = keine Einschränkung.",
         "data": {
           "include_entities": "Entitäten einschließen",
           "exclude_entities": "Entitäten ausschließen",
           "include_sections": "Kategorien einschließen",
-          "exclude_sections": "Kategorien ausschließen"
+          "exclude_sections": "Kategorien ausschließen",
+          "exclude_platforms": "Integrationsplattformen ausschließen",
+          "exclude_contexts": "Geräte- und Integrationskontexte ausschließen"
         }
       }
     },

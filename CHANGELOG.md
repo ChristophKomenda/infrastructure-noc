@@ -1,3 +1,29 @@
+# v1.4.0-rc.2 - Global Portability
+
+- Prevent recognized repository audience statistics
+  from becoming infrastructure runtime observations.
+- Prioritize explicit container resource metrics over
+  generic server resource classification.
+- Extend positive and negative semantic regression tests.
+
+- Remove installation-specific discovery exclusions.
+- Introduce neutral, optional platform and context filters.
+- Preserve existing entity and section filter semantics.
+- Extend native English and German filter options.
+- Add installation-independent regression scenarios.
+- Establish permanent portability architecture principles.
+- Document optional legacy exclusion migration.
+
+Existing configurations remain valid.
+Additional entities may be discovered after upgrading.
+
+Full multilingual free-text classification and
+cross-platform runtime compatibility remain limitations.
+
+Closes #6.
+
+Thanks to @fidpa for the constructive community feedback.
+
 # v1.3.0-rc.2 - 2026-12-05
 
 ## 1.4.0-rc.1 - Security Observability

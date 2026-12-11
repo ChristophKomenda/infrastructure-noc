@@ -12,7 +12,7 @@ from pathlib import Path
 from noc_config import load_config, filter_items
 from urllib.parse import urlsplit, urlunsplit
 
-VERSION = '1.4.0-rc.1'
+VERSION = '1.4.0-rc.2'
 from custom_components.infrastructure_noc.engine import (
     SECTIONS, ICONS, PATTERNS, ALLOWED, words, discover, entity_card, incident_cards, dashboard,
 )
