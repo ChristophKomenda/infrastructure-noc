@@ -2,14 +2,17 @@
 import re
 from collections import defaultdict
 from .intelligence import identify_intelligence
+from .security import PROVIDER as FIREWALL_PROVIDER
 from .intelligence_cards import intelligence_cards
 from .incident_center import (
     prioritized_incident_cards,
     covered_powerline_problem_entities,
 )
 
-SECTIONS = ('Server', 'Network', 'Webservices', 'Docker')
+SECTIONS = ('Server', 'Network', 'Webservices', 'Docker', 'Security')
 ICONS = {'Server':'mdi:server','Network':'mdi:lan','Webservices':'mdi:web','Docker':'mdi:docker','Incidents':'mdi:alert-circle-outline','Overview':'mdi:view-dashboard-outline'}
+ICONS['Security'] = 'mdi:shield-search'
+
 PATTERNS = {
     'Docker': r'\b(docker|containerd|containers?|podman|compose)\b',
     'Webservices': r'\b(http|https|ssl|tls|certificate|webservices?|webserver|websites?|uptime kuma|response time|status code)\b',
@@ -46,7 +49,9 @@ def discover(states, entities, devices, areas):
         wan_resilience = is_wan_resilience(own, context)
         if intelligence:
             section = (
-                'Network'
+                'Security'
+                if intelligence['provider'] == FIREWALL_PROVIDER
+                else 'Network'
                 if intelligence['provider'] == 'powerline2mqtt'
                 else 'Server'
             )
@@ -137,6 +142,10 @@ def incident_cards(items):
     covered = covered_powerline_problem_entities(items)
     for item in items:
         eid=item['entity_id']
+        if item.get('intelligence', {}).get(
+            'provider'
+        ) == FIREWALL_PROVIDER:
+            continue
         if eid in covered:
             continue
         if not any(item[k] for k in ('problem_on','connection_off','http')):
@@ -193,6 +202,18 @@ def dashboard(items, path="infrastructure-noc-preview"):
         for (area,device,_),ids in sorted(groups.items()):
             for start in range(0,len(ids),20):
                 cards.append(entity_card(f'{device} · {area}',ids[start:start+20]))
+        if section == 'Security':
+            cards.insert(0, {
+                'type': 'markdown',
+                'content': (
+                    '## Security Observability\n\n'
+                    'Review selected firewall, SSH, Docker and '
+                    'configuration baseline observations. '
+                    'Unknown data is not healthy. '
+                    'No findings does not certify host security. '
+                    'No firewall rules are changed.'
+                ),
+            })
         add(section,cards)
     wan_cards = wan_resilience_cards(items)
 

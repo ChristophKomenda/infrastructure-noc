@@ -3,6 +3,13 @@
 import re
 from collections import defaultdict
 
+from .security import (
+    PROVIDER as FIREWALL_PROVIDER,
+    FIELDS as FIREWALL_FIELDS,
+    RAW_FIELDS as FIREWALL_RAW_FIELDS,
+    identify_firewall,
+)
+
 
 CORRELATION_FIELDS = frozenset({
     "status",
@@ -45,6 +52,11 @@ def identify_intelligence(entity):
 
     if not isinstance(entity, dict):
         return None
+
+    firewall = identify_firewall(entity)
+
+    if firewall is not None:
+        return firewall
 
     if entity.get("platform") != "mqtt":
         return None
@@ -143,6 +155,14 @@ def intelligence_groups(items):
             if not eid.startswith("sensor."):
                 continue
 
+        elif provider == FIREWALL_PROVIDER:
+            if field not in FIREWALL_FIELDS:
+                continue
+            if not re.fullmatch(r"[0-9a-f]{20}", source):
+                continue
+            if not eid.startswith("sensor."):
+                continue
+
         elif provider == "powerline2mqtt":
             if field not in POWERLINE_FIELDS:
                 continue
@@ -179,6 +199,8 @@ def intelligence_groups(items):
         expected = (
             CORRELATION_FIELDS
             if provider == "infrastructure-ha-monitor"
+            else FIREWALL_RAW_FIELDS
+            if provider == FIREWALL_PROVIDER
             else POWERLINE_FIELDS
         )
 

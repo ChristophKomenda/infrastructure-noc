@@ -2,6 +2,10 @@
 
 from .intelligence import intelligence_groups
 from .intelligence_cards import provider_title
+from .security import (
+    PROVIDER as FIREWALL_PROVIDER,
+    firewall_incident_entries,
+)
 
 
 UNKNOWN = ("unknown", "unavailable")
@@ -238,6 +242,9 @@ def prioritized_entries(items):
 
         elif group["provider"] == "powerline2mqtt":
             entries.extend(powerline_cards(group))
+
+        elif group["provider"] == FIREWALL_PROVIDER:
+            entries.extend(firewall_incident_entries(group))
 
     return sorted(entries, key=lambda entry: entry[0])
 

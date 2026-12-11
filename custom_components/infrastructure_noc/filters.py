@@ -2,7 +2,7 @@
 from fnmatch import fnmatchcase
 
 KEYS = {'include_entities', 'exclude_entities', 'include_sections', 'exclude_sections'}
-SECTIONS = {'Server', 'Network', 'Webservices', 'Docker'}
+SECTIONS = {'Server', 'Network', 'Webservices', 'Docker', 'Security'}
 
 
 def validate_config(data):

@@ -44,6 +44,26 @@ custom frontend card dependency is introduced by the NOC.
 
 **First success:** Check that generated views contain the expected devices and metrics. Review discovery filters and [privacy, safety and limitations](#privacy-safety-and-limitations) before applying changes.
 
+## Security Observability
+
+**Understand infrastructure security posture without
+changing firewall rules.**
+
+The v1.4.0 development target introduces optional
+[Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor)
+support.
+
+- All 19 raw metrics per Linux collector.
+- Dedicated Security dashboard.
+- Stable multi-host discovery.
+- Intelligence and Incident Center integration.
+- Configuration drift and telemetry observations.
+- Advisory Docker and SSH review.
+
+No new privileged NOC access or automatic remediation.
+
+[Security Observability documentation](docs/security-observability.md)
+
 ## Infrastructure Intelligence
 
 Infrastructure NOC v1.3 introduces a shared intelligence
@@ -52,6 +72,7 @@ presentation layer for supported monitoring providers.
 | Provider | Diagnostic capabilities |
 | --- | --- |
 | Infrastructure HA Monitor | Distributed infrastructure classifications, agent status and snapshot age |
+| Linux Firewall Monitor | Selected security configuration observations and baseline drift |
 | Powerline2MQTT | Adaptive link assessment, suspected degradation, adapter stability and recommendations |
 
 Supported diagnostic entities are identified through
@@ -90,6 +111,7 @@ No mandatory vendor integrations, custom frontend cards or active network scans.
 | Webservices | HTTP status, response times and certificate indicators |
 | Docker | Container state, restart counts and related metrics |
 | WAN Resilience | WAN quality, failover history and provider health |
+| Security | Selected firewall, SSH, Docker and configuration drift indicators |
 | Incidents | Prioritized provider diagnostics and existing problem, connectivity and HTTP indicators |
 
 Discovery uses Home Assistant states and entity, device and area registries. Integration-aware heuristic classification and optional filters help reduce irrelevant information. Native views regenerate when the strategy runs; live entity states update through Home Assistant.

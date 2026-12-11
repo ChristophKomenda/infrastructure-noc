@@ -1,5 +1,20 @@
 # v1.3.0-rc.2 - 2026-12-05
 
+## 1.4.0 - Security Observability (development)
+
+- Optional Linux Firewall Monitor provider discovery.
+- Support for all 19 raw collector metrics.
+- IPv4 and IPv6 identity recognition.
+- Dedicated Security dashboard.
+- Multi-host Intelligence presentation.
+- Prioritized security observations.
+- Security discovery filters.
+- Regression tests and documentation.
+- No firewall rule changes or automatic remediation.
+
+Stable publication remains subject to runtime validation.
+
+
 ## Native Compatibility & Reliability
 
 ### Fixed
