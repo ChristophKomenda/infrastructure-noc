@@ -1,3 +1,27 @@
+# v1.4.0-rc.1 Security Observability
+
+- [x] 153 Python regression tests passed.
+- [x] Feature CI: 12 checks passed.
+- [x] HACS and Hassfest validation passed.
+- [x] Two physical Linux collectors discovered.
+- [x] All 38 raw firewall metrics resolved.
+- [x] Actual boolean state encoding verified.
+- [x] All 612 dashboard entity references resolved.
+- [x] Nine dashboard views generated.
+- [x] Separate review dashboard saved and verified.
+- [x] Existing dashboard registry entries preserved.
+- [x] Production service health verified.
+- [ ] Final release commit CI.
+- [ ] Release archive validation.
+- [ ] Native integration runtime.
+- [ ] Browser rendering.
+- [ ] MQTT expiry transitions.
+- [ ] Optional native security summary runtime.
+- [ ] Existing installation upgrade runtime.
+- [ ] Stable release publication.
+
+See [validation evidence](docs/security-validation-v140.md).
+
 # v1.3.0-rc.2 maintenance release
 
 - [x] Device registry deprecation identified in HA 2026.12.0.

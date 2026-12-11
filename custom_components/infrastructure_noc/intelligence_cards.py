@@ -1,6 +1,11 @@
 """Live Lovelace cards for existing diagnostic entities."""
 
 from .intelligence import intelligence_groups
+from .security import (
+    PROVIDER as FIREWALL_PROVIDER,
+    firewall_title,
+    firewall_provider_card,
+)
 
 
 CORRELATION_OVERVIEW = (
@@ -44,11 +49,17 @@ def provider_title(group):
     if group["provider"] == "infrastructure-ha-monitor":
         return "Infrastructure Correlation"
 
+    if group["provider"] == FIREWALL_PROVIDER:
+        return firewall_title(group)
+
     return f'Powerline Intelligence · {group["source_id"]}'
 
 
 def provider_card(group, detail=False):
     """Reference live entities instead of embedding state values."""
+
+    if group["provider"] == FIREWALL_PROVIDER:
+        return firewall_provider_card(group, detail)
 
     if group["provider"] == "infrastructure-ha-monitor":
         fields = (
