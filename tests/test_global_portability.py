@@ -92,6 +92,54 @@ class GlobalPortabilityTests(unittest.TestCase):
                     "Server",
                 )
 
+    def test_no_platform_based_server_classification(self):
+        for platform in (
+            "pironman5", "windows2mqtt", "bitcoin_node_monitor",
+            "bitcoin_pi_node", "custom_vendor", "mqtt",
+        ):
+            with self.subTest(platform=platform):
+                self.assertEqual(
+                    fixture(eid="sensor.room_humidity", platform=platform),
+                    [],
+                )
+                for metric, section in (
+                    ("sensor.edge_cpu_temperature", "Server"),
+                    ("sensor.edge_board_temperature", "Server"),
+                    ("sensor.edge_network_latency", "Network"),
+                    ("sensor.endpoint_http_status", "Webservices"),
+                    ("sensor.container_runtime_status", "Docker"),
+                ):
+                    self.assertEqual(
+                        fixture(eid=metric, platform=platform)[0]["section"],
+                        section,
+                    )
+
+    def test_platform_words_are_not_classification_context(self):
+        for platform in ("server_monitor", "docker_monitor", "network_monitor"):
+            with self.subTest(platform=platform):
+                self.assertEqual(
+                    fixture(eid="sensor.room_humidity", platform=platform),
+                    [],
+                )
+                # Platforms remain available to both exclusion mechanisms.
+                items = fixture(platform=platform)
+                self.assertEqual(items[0]["platform"], platform)
+                self.assertEqual(filter_items(
+                    items, {"exclude_platforms": [platform]}
+                ), [])
+                self.assertEqual(filter_items(
+                    items, {"exclude_contexts": [platform]}
+                ), [])
+
+    def test_device_brand_alone_is_not_a_server_metric(self):
+        for device in ("Pironman 5", "Windows2MQTT", "Bitcoin Node Monitor"):
+            with self.subTest(device=device):
+                self.assertEqual(fixture(eid="sensor.room_humidity", name=device), [])
+                self.assertEqual(
+                    fixture(eid="sensor.edge_cpu_temperature", name=device)[0]["section"],
+                    "Server",
+                )
+
     def test_international_device_names(self):
         for name in (
             "Server Berlin",
