@@ -1,3 +1,19 @@
+# v1.4.0-rc.3 HACS Review & Portable Discovery
+
+- [x] Review fix PR #17 merged and main CI passed.
+- [x] Vendor-neutral discovery and configurable filter regression covered.
+- [x] CLI and manifest version consistency, source review and local tests.
+- [ ] Final release branch CI (Python matrix, HACS, Hassfest, strategy).
+- [ ] Candidate package and SHA256 checksum verified.
+- [ ] Release PR merged and post-merge CI passed.
+- [ ] Candidate published and HACS review re-requested after publication.
+
+This candidate does not satisfy all stable release gates.
+Clean native Home Assistant setup/options flow, browser rendering,
+live discovery comparison, physical compatibility and real upgrade
+validation remain outstanding. Do not promote it to stable based on
+synthetic tests alone.
+
 # v1.4.0-rc.2 Global Portability
 
 - [x] Static baseline portability audit executed.
