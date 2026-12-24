@@ -18,7 +18,7 @@ class NOC(unittest.TestCase):
         self.assertEqual(len(dashboard(found)['views']),6)
         self.assertEqual(len(dashboard([])['views']),2)
     def test_context_discovery(self):
-        found=discover([{'entity_id':'sensor.example_temperature'}],[{'entity_id':'sensor.example_temperature','device_id':'p'}],[{'id':'p','name':'Pironman 5'}],[])
+        found=discover([{'entity_id':'sensor.example_temperature'}],[{'entity_id':'sensor.example_temperature','device_id':'p'}],[{'id':'p','name':'Generic Server'}],[])
         self.assertEqual(found[0]['section'],'Server')
     def test_nav(self):
         self.assertEqual(dashboard([], 'my-noc')['views'][0]['cards'][-1]['tap_action']['navigation_path'],'/my-noc/incidents')

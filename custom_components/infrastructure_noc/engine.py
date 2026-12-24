@@ -15,9 +15,9 @@ ICONS['Security'] = 'mdi:shield-search'
 
 PATTERNS = {
     'Docker': r'\b(docker|containerd|containers?|podman|compose)\b',
-    'Webservices': r'\b(http|https|ssl|tls|certificate|webservices?|webserver|websites?|uptime kuma|response time|status code)\b',
-    'Network': r'\b(powerline|homeplug|dlan|wan|failover|unifi|fritzbox|fritz box|router|gateway|network|ethernet|wlan|wifi|wi fi|ping|packet loss|link rate|dns|latency|ipv6|ipv4)\b',
-    'Server': r'\b(pironman|raspberry pi|raspberrypi|infrastructure|system monitor|windows2mqtt|bitcoin|cpu|processor|memory|ram|swap|disk|nvme|filesystem|systemd|load average|throttling|uptime)\b',
+    'Webservices': r'\b(http|https|ssl|tls|certificate|webservices?|webserver|websites?|response time|status code)\b',
+    'Network': r'\b(powerline|homeplug|wan|failover|router|gateway|network|ethernet|wlan|wifi|wi fi|ping|packet loss|link rate|dns|latency|ipv6|ipv4)\b',
+    'Server': r'\b(infrastructure|system monitor|system diagnostics|host|server|hardware health|cpu|processor|memory|ram|swap|disk|nvme|filesystem|systemd|load average|throttling|uptime)\b',
 }
 ALLOWED = {'sensor','binary_sensor','update'}
 
@@ -57,8 +57,9 @@ def discover(states, entities, devices, areas):
         dev = dr.get(ent.get('device_id'),{})
         label = dev.get('name_by_user') or dev.get('name') or 'Unassigned'
         own = words(' '.join(str(v or '') for v in (eid,attrs.get('friendly_name'),ent.get('name'),ent.get('original_name'))))
-        context = words(' '.join(str(v or '') for v in (label,dev.get('manufacturer'),dev.get('model'),ent.get('platform'))))
-        platform = ent.get('platform', '')
+        # Platform is metadata for user-configured filters, not a discovery rule.
+        platform = ent.get('platform', '') or ''
+        context = words(' '.join(str(v or '') for v in (label,dev.get('manufacturer'),dev.get('model'))))
         # Registry metric names are less affected by host-name prefixes.
         metric = words(ent.get('original_name') or ent.get('name') or '')
         combined = metric + ' ' + own
@@ -95,11 +96,11 @@ def discover(states, entities, devices, areas):
             section = 'Docker'
         elif re.search(r'\b(http status|http code|status code|response time|ssl|tls|certificate|https?)\b', combined):
             section = 'Webservices'
-        elif re.search(r'\b(cloudflare edge|tcp latency|dns|wan|failover|ethernet|wlan|wifi|wi fi|ipv6|ipv4|packet loss|link rate|network gateway|network received|network sent)\b', combined + ' ' + context):
+        elif re.search(r'\b(tcp latency|dns|wan|failover|ethernet|wlan|wifi|wi fi|ipv6|ipv4|packet loss|link rate|network gateway|network received|network sent)\b', combined + ' ' + context):
             section = 'Network'
-        elif platform in {'pironman5','windows2mqtt','bitcoin_node_monitor','bitcoin_pi_node'} or re.search(r'\b(system diagnostics|filesystem|cpu|processor|memory|ram|swap|disk|nvme|systemd|load average|throttling|hardware health|pironman|agent watchdog)\b', combined + ' ' + context):
+        elif re.search(r'\b(system diagnostics|filesystem|cpu|processor|memory|ram|swap|disk|nvme|systemd|load average|throttling|hardware health|agent watchdog|system monitor|board temperature|host temperature|system temperature)\b', combined + ' ' + context):
             section = 'Server'
-        elif re.search(r'\b(cloudflared|websites?|webservices?|uptime kuma)\b', combined + ' ' + context) or re.search(r'\b[a-z0-9-]+\.(de|ch|com|net|org|io)\b', eid + ' ' + label):
+        elif re.search(r'\b(websites?|webservices?)\b', combined + ' ' + context) or re.search(r'\b[a-z0-9-]+\.(de|ch|com|net|org|io)\b', eid + ' ' + label):
             section = 'Webservices'
         else:
             # A host named Webserver is not itself an HTTP endpoint.
@@ -116,7 +117,8 @@ def discover(states, entities, devices, areas):
         http = eid.startswith('sensor.') and bool(re.search(r'\b(http status|http code|status code)\b',own))
         result.append({'entity_id':eid,'section':section,'device':label,'device_id':ent.get('device_id') or eid,'area':ar.get(ent.get('area_id') or dev.get('area_id'),'Unassigned'),'wan_resilience':wan_resilience,'problem_on':problem_on,'connection_off':connection_off,'http':http})
         result[-1]['platform'] = platform or ''
-        result[-1]['context'] = context
+        # Preserve existing normalized platform/context filter semantics.
+        result[-1]['context'] = words(context + ' ' + platform)
         if intelligence is not None:
             result[-1]['intelligence'] = intelligence
     return result
