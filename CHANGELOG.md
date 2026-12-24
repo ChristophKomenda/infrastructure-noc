@@ -1,3 +1,39 @@
+# v1.4.0-rc.3 - HACS Review & Portable Discovery
+
+## Changed
+
+- Remove hard-coded platform allowlists and vendor-name heuristics from
+  generic discovery; classify supported infrastructure metrics by their
+  semantic identity and device context instead.
+- Keep registry platform/context metadata for explicit user filters;
+  preserve supported diagnostic provider identities and shared native/CLI
+  discovery.
+- Put Marketplace/HACS installation first in the README, including
+  catalog search, custom repository fallback, restart, integration setup
+  and dashboard creation.
+- Remove stale readiness statements and document discovery coverage changes.
+- Add regression coverage for platform independence, vendor neutrality
+  and configurable exclusions.
+
+## Compatibility
+
+Existing discovery configuration keys and defaults are unchanged.
+Entities recognized solely by platform or vendor name may no longer be
+discovered; review generated dashboards before applying an upgrade.
+No automatic migration or production deployment is performed.
+
+## Validation scope
+
+PR #17 passed 198 Python regression tests and all branch, PR and main
+CI jobs, including HACS and Hassfest. Release-branch validation and
+package verification are separate gates.
+
+This is a release candidate, not a promotion to stable. New live native
+runtime, dashboard rendering, upgrade and broader hardware compatibility
+testing remains outstanding.
+
+Addresses HACS review feedback in hacs/default#15895.
+
 # v1.4.0-rc.2 - Global Portability
 
 - Prevent recognized repository audience statistics

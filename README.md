@@ -7,7 +7,7 @@
 **Infrastructure & Security Observability for Home Assistant**
 
 [![Stable release](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-noc?label=stable)](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest)
-[![Global Portability preview](https://img.shields.io/badge/Preview-v1.4.0--rc.2-555555)](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2)
+[![Global Portability preview](https://img.shields.io/badge/Preview-v1.4.0--rc.3-555555)](https://github.com/ChristophKomenda/infrastructure-noc/releases)
 [![Native validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml)
 [![CLI validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -23,7 +23,7 @@ Know what to check next.**
 
 **[Get started →](#installation)** ·
 [Stable release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) ·
-[Global Portability preview](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2)
+[Global Portability previews](https://github.com/ChristophKomenda/infrastructure-noc/releases)
 
 | **622 entities** | **9 dashboard views** | **195/195 tests** |
 | :---: | :---: | :---: |
@@ -37,9 +37,9 @@ Know what to check next.**
 No mandatory vendor integrations, cloud account
 or custom frontend card dependency.
 
-> **Latest preview:** v1.4.0-rc.2 — Global Portability
-> introduces neutral discovery defaults and improved
-> metric classification alongside Security Observability.
+> **Release candidate:** v1.4.0-rc.3 — HACS Review & Portable Discovery
+> builds on RC.2 with vendor-neutral discovery and clearer native installation.
+> Select the candidate from [GitHub Releases](https://github.com/ChristophKomenda/infrastructure-noc/releases) when published; the stable channel is unchanged.
 
 ## Choose your starting point
 
@@ -103,7 +103,7 @@ No external token or timer is required. Keep any existing standalone dashboard a
 
 ### Configure discovery filters
 
-**Global Portability (v1.4.0-rc.2):**
+**Global Portability (introduced in v1.4.0-rc.2, refined in RC.3):**
 Installation-specific exclusions are configurable,
 not hardcoded.
 
@@ -121,7 +121,7 @@ Open the integration's options in Devices & services. Enter comma-separated enti
 
 ### Release selection
 
-Use the [latest stable release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) for the stable channel, or enable prereleases to evaluate [v1.4.0-rc.2 Global Portability](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2). See the [discovery configuration and migration guide](docs/configurable-discovery.md). Home Assistant 2026.5+ is the intended minimum; historical native testing used 2026.11.1.
+Use the [latest stable release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) for the stable channel, or enable prereleases to evaluate v1.4.0-rc.3 when available from [GitHub Releases](https://github.com/ChristophKomenda/infrastructure-noc/releases). See the [discovery configuration and migration guide](docs/configurable-discovery.md). Home Assistant 2026.5+ is the intended minimum; historical native testing used 2026.11.1.
 
 ### Standalone CLI
 
@@ -242,7 +242,7 @@ Discovery remains heuristic and depends on the
 monitoring entities available in Home Assistant.
 
 Existing installations may discover additional
-entities after upgrading to RC.2.
+entities after upgrading from earlier releases. RC.3 may also omit entries that matched only a vendor or platform name.
 
 [Global Portability principles](PORTABILITY.md) ·
 [Discovery configuration and migration](docs/configurable-discovery.md)
@@ -254,8 +254,7 @@ observations change.**
 
 Introduced in
 [v1.4.0-rc.1](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.1)
-and retained in the current
-[v1.4.0-rc.2 preview](https://github.com/ChristophKomenda/infrastructure-noc/releases/tag/v1.4.0-rc.2).
+and retained in subsequent release candidates.
 
 Connect the optional
 [Linux Firewall Monitor](https://github.com/ChristophKomenda/linux-firewall-monitor)
