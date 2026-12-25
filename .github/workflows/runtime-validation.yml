@@ -71,6 +71,11 @@ jobs:
               subprocess.run(["docker", "stop", "-t", "30", name], check=False)
               subprocess.run(["docker", "rm", "-f", name], check=False)
 
+          def reclaim(config):
+              # HA writes as root within the disposable bind mount. Restore
+              # ownership to the runner before replacing files or cleanup.
+              command("sudo", "chown", "-R", f"{os.getuid()}:{os.getgid()}", str(config))
+
           def request(path, data=None, token=None, form=False, raw=False, method=None):
               headers = {}
               if token:
@@ -182,6 +187,7 @@ jobs:
                   options(token, entry)
                   verify(token, upgrade, filtered=True)
                   stop()
+                  reclaim(upgrade)
                   install(upgrade, candidate, "1.1.1")
                   start(upgrade)
                   loaded(token, entry)
@@ -194,4 +200,5 @@ jobs:
                   raise
               finally:
                   stop()
+                  reclaim(pathlib.Path(temp))
           PY
