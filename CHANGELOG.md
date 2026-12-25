@@ -1,3 +1,15 @@
+# v1.1.1 — HACS review maintenance
+
+- Remove installation-specific exclusions, platform allowlists and vendor-name classification heuristics from shared discovery.
+- Recognize infrastructure by generic metric and device context; keep entity and section filters unchanged.
+- Distinguish repository audience statistics by metric identity and prioritize explicit container resource metrics.
+- Document HACS/Marketplace installation, custom repository fallback and native setup ahead of the standalone CLI.
+- Add regression coverage for platform independence, vendor neutrality and existing filters.
+
+This maintenance candidate is based on v1.1.0, without the v1.2–v1.4 feature series. Discovery coverage may change after upgrading; review generated dashboards before applying. No new Home Assistant runtime validation or stable release is claimed.
+
+Addresses HACS review feedback in hacs/default#15895.
+
 # v1.1.0 (candidate)
 
 - Native read-only HA integration and dashboard strategy.

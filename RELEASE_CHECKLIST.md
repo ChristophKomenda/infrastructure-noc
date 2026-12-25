@@ -1,3 +1,14 @@
+# v1.1.1 HACS maintenance candidate
+
+- [x] Minimal source backport from v1.1.0 with no v1.2–v1.4 feature changes.
+- [x] CLI and manifest version aligned; documentation and regression coverage updated.
+- [ ] Maintenance branch CI, HACS and Hassfest pass.
+- [ ] Verify candidate package and checksum.
+- [ ] Validate native HACS install, options and upgrade in an isolated Home Assistant environment.
+- [ ] Publish only after explicit maintainer approval; update HACS submission links and request review.
+
+Historical validation does not establish runtime compatibility of this candidate.
+
 # Stable release gates
 
 - [ ] Final source update on existing Pi, dry-run, unchanged reconciliation and timer verification.
@@ -9,7 +20,7 @@
 - [ ] Private GitHub repo, CI and package workflow pass; review checksum and artifact.
 - [ ] Publish repository and stable v1.0.0 only after maintainer approval and applicable gates pass.
 
-HACS is not supported in this candidate and is not required for the CLI release.
+Historical CLI-only releases did not require HACS.
 
 ## Native 1.1.0 gates
 

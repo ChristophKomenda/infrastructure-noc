@@ -13,15 +13,33 @@ Automatically discover and visualize Home Assistant infrastructure, homelab host
 ## Features
 
 - Passive discovery from Home Assistant states and entity, device and area registries.
-- Integration-aware heuristic classification into Server, Network, Webservices and Docker.
+- Vendor-neutral heuristic classification into Server, Network, Webservices and Docker.
 - Overview, device-grouped detail views and conditional incident indicators.
 - Optional entity glob and section filters.
 - Five-minute Linux systemd synchronization, change detection, backups and manual-edit protection.
 - Local processing, no active network scans or telemetry from this tool.
 
-## Native Home Assistant integration (1.1.0 candidate)
+## Native Home Assistant integration (recommended)
 
-Home Assistant 2026.5 or newer is the intended minimum. Install as a custom integration repository using HACS on supported older installations, or the Marketplace custom repository mechanism on newer installations where available. Alternatively copy `custom_components/infrastructure_noc` into the HA configuration directory's `custom_components` folder and restart Home Assistant. Add Infrastructure NOC under Settings > Devices & services > Add integration.
+Home Assistant 2026.5 or newer is the intended minimum.
+
+### Install through HACS / Marketplace
+
+1. Open HACS (Marketplace on newer Home Assistant installations where available).
+2. Search for **Infrastructure NOC**, open the integration and download it.
+3. Restart Home Assistant.
+
+If the integration is not yet listed, add the custom repository:
+
+- Open HACS → three-dot menu → **Custom repositories**.
+- Enter `https://github.com/ChristophKomenda/infrastructure-noc` and select **Integration**.
+- Add the repository, search for Infrastructure NOC, download the desired release and restart Home Assistant.
+
+Alternatively, copy `custom_components/infrastructure_noc` into the HA configuration directory's `custom_components` folder and restart Home Assistant.
+
+### Set up the integration and dashboard
+
+Go to **Settings → Devices & services → Add integration**, search for Infrastructure NOC and add it.
 
 Register `/infrastructure_noc/strategy.js` as a JavaScript module in Settings > Dashboards > Resources (advanced mode may be necessary). Reload the browser, create a **new** admin-only dashboard and choose Infrastructure NOC under Community dashboards. If it is not shown, create a blank dashboard and use its raw configuration editor:
 
@@ -34,7 +52,9 @@ The strategy generates views from current registries and states, with no externa
 
 To remove the native integration, delete its strategy dashboard, remove the JavaScript resource, remove the integration entry and restart after removing the component files. Do not remove the standalone installation unless desired.
 
-Native runtime and dashboard rendering have been validated on Home Assistant Container 2026.11.1. Local brand images are included. Clean Marketplace/HACS installation, options flow testing and catalog inclusion remain pending.
+Native runtime and dashboard rendering were validated in v1.1.0 on Home Assistant Container 2026.11.1. Local brand images are included.
+
+Discovery uses generic metric and device context instead of installation-specific platform or vendor rules. Existing entity and section filters are unchanged. Some entities previously excluded may now appear, and entities recognized only by product or platform name may no longer be discovered. Review the dashboard preview and adjust filters before applying an upgrade.
 
 ## Standalone CLI requirements and status
 
