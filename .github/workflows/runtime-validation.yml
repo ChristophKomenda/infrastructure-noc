@@ -1,0 +1,197 @@
+name: Isolated v1.1.1 Home Assistant runtime
+on:
+  push:
+    branches:
+      - validation/v1.1.1-ha-runtime
+permissions:
+  contents: read
+jobs:
+  native-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Validate clean installation and persistent upgrade
+        env:
+          HA_IMAGE: ghcr.io/home-assistant/home-assistant:2026.12.2
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, secrets, shutil, subprocess, tempfile, time
+          import urllib.request, urllib.parse
+          import websocket
+
+          candidate = "08d561e8da94ebee4cd7cb47208425e24c64d44c"
+          baseline = "e00f9a2e5ade28003993672cab55e73bfc1273f8"
+          component = pathlib.Path("custom_components/infrastructure_noc")
+          url = "http://127.0.0.1:18123"
+          image = os.environ["HA_IMAGE"]
+          name = "noc-maintenance-runtime"
+          password = secrets.token_urlsafe(24)
+
+          def command(*args, **kwargs):
+              return subprocess.run(args, check=True, **kwargs)
+
+          def install(config, ref, expected):
+              target = config / component
+              if target.exists():
+                  shutil.rmtree(target)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              archive = subprocess.check_output(["git", "archive", ref, str(component)])
+              command("tar", "-x", "-C", str(config), input=archive)
+              assert json.loads((target / "manifest.json").read_text())["version"] == expected
+
+          def start(config):
+              command("docker", "run", "-d", "--name", name,
+                      "-p", "127.0.0.1:18123:8123",
+                      "-v", f"{config}:/config", image)
+              until = time.monotonic() + 180
+              while time.monotonic() < until:
+                  try:
+                      if request("/api/onboarding") is not None:
+                          return
+                  except Exception:
+                      # The onboarding route returns 404 after completion;
+                      # readiness on an upgraded instance is checked via root.
+                      try:
+                          with urllib.request.urlopen(url + "/", timeout=3) as response:
+                              if response.status == 200:
+                                  return
+                      except Exception:
+                          pass
+                  time.sleep(2)
+              raise RuntimeError("Home Assistant did not become ready")
+
+          def stop():
+              subprocess.run(["docker", "stop", "-t", "30", name], check=False)
+              subprocess.run(["docker", "rm", "-f", name], check=False)
+
+          def request(path, data=None, token=None, form=False, raw=False, method=None):
+              headers = {}
+              if token:
+                  headers["Authorization"] = "Bearer " + token
+              if data is not None:
+                  headers["Content-Type"] = "application/x-www-form-urlencoded" if form else "application/json"
+                  data = (urllib.parse.urlencode(data) if form else json.dumps(data)).encode()
+              req = urllib.request.Request(url + path, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  result = response.read()
+              return result if raw else json.loads(result)
+
+          def onboard():
+              code = request("/api/onboarding/users", {
+                  "name": "Disposable test owner", "username": "runtime-test",
+                  "password": password, "client_id": url + "/", "language": "en"
+              })["auth_code"]
+              return request("/auth/token", {
+                  "grant_type": "authorization_code", "code": code,
+                  "client_id": url + "/"
+              }, form=True)["access_token"]
+
+          def entries(token):
+              result = request("/api/config/config_entries/entry?domain=infrastructure_noc", token=token)
+              return [entry for entry in result if entry["domain"] == "infrastructure_noc"]
+
+          def loaded(token, entry_id):
+              until = time.monotonic() + 60
+              while time.monotonic() < until:
+                  found = entries(token)
+                  if len(found) == 1 and found[0]["entry_id"] == entry_id and found[0]["state"] == "loaded":
+                      return
+                  time.sleep(2)
+              raise RuntimeError("Infrastructure NOC entry failed to load")
+
+          def dashboard(token):
+              ws = websocket.create_connection(url.replace("http", "ws", 1) + "/api/websocket", timeout=15)
+              try:
+                  assert json.loads(ws.recv())["type"] == "auth_required"
+                  ws.send(json.dumps({"type": "auth", "access_token": token}))
+                  assert json.loads(ws.recv())["type"] == "auth_ok"
+                  ws.send(json.dumps({"id": 1, "type": "infrastructure_noc/dashboard"}))
+                  result = json.loads(ws.recv())
+                  assert result["success"], result
+                  return result["result"]
+              finally:
+                  ws.close()
+
+          def setup(token):
+              flow = request("/api/config/config_entries/flow", {"handler": "infrastructure_noc"}, token)
+              assert flow["type"] == "form", flow
+              result = request("/api/config/config_entries/flow/" + flow["flow_id"], {}, token)
+              assert result["type"] == "create_entry", result
+              entry_id = result["result"]["entry_id"]
+              loaded(token, entry_id)
+              duplicate = request("/api/config/config_entries/flow", {"handler": "infrastructure_noc"}, token)
+              assert duplicate["type"] == "abort", duplicate
+              return entry_id
+
+          def fixtures(token):
+              for entity in ("sensor.test_cpu_temperature", "sensor.test_network_latency"):
+                  request("/api/states/" + entity, {"state": "42", "attributes": {}}, token)
+
+          def options(token, entry_id):
+              flow = request("/api/config/config_entries/options/flow", {"handler": entry_id}, token)
+              assert flow["type"] == "form", flow
+              result = request("/api/config/config_entries/options/flow/" + flow["flow_id"], {
+                  "include_entities": "", "exclude_entities": "sensor.test_network_*",
+                  "include_sections": "", "exclude_sections": ""
+              }, token)
+              assert result["type"] == "create_entry", result
+
+          def verify(token, config, filtered=False):
+              data = dashboard(token)
+              assert data["title"] == "Infrastructure NOC"
+              serialized = json.dumps(data)
+              assert "sensor.test_cpu_temperature" in serialized, data
+              assert ("sensor.test_network_latency" not in serialized) if filtered else ("sensor.test_network_latency" in serialized), data
+              js = request("/infrastructure_noc/strategy.js", token=token, raw=True)
+              assert js == (config / component / "strategy.js").read_bytes()
+
+          def new_config(root):
+              config = pathlib.Path(root)
+              config.mkdir()
+              (config / "configuration.yaml").write_text("homeassistant:\n  name: NOC disposable runtime\nfrontend:\napi:\nconfig:\nonboarding:\nperson:\n")
+              return config
+
+          command("docker", "pull", image)
+          with tempfile.TemporaryDirectory() as temp:
+              try:
+                  clean = new_config(pathlib.Path(temp) / "clean")
+                  install(clean, candidate, "1.1.1")
+                  start(clean)
+                  token = onboard()
+                  entry = setup(token)
+                  fixtures(token)
+                  verify(token, clean)
+                  options(token, entry)
+                  verify(token, clean, filtered=True)
+                  print("PASS: clean 1.1.1 config flow, duplicate protection, dashboard, resource, options")
+                  stop()
+
+                  upgrade = new_config(pathlib.Path(temp) / "upgrade")
+                  install(upgrade, baseline, "1.1.0")
+                  start(upgrade)
+                  token = onboard()
+                  entry = setup(token)
+                  fixtures(token)
+                  options(token, entry)
+                  verify(token, upgrade, filtered=True)
+                  stop()
+                  install(upgrade, candidate, "1.1.1")
+                  start(upgrade)
+                  loaded(token, entry)
+                  fixtures(token)
+                  verify(token, upgrade, filtered=True)
+                  print("PASS: 1.1.0 -> 1.1.1 persisted entry identity and options, resource and dashboard")
+                  print("Scope: manual HACS-layout component installation; not HACS UI download or hardware validation.")
+              except BaseException:
+                  subprocess.run(["docker", "logs", "--tail", "100", name], check=False)
+                  raise
+              finally:
+                  stop()
+          PY
