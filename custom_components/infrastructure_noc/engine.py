@@ -6,14 +6,24 @@ SECTIONS = ('Server', 'Network', 'Webservices', 'Docker')
 ICONS = {'Server':'mdi:server','Network':'mdi:lan','Webservices':'mdi:web','Docker':'mdi:docker','Incidents':'mdi:alert-circle-outline','Overview':'mdi:view-dashboard-outline'}
 PATTERNS = {
     'Docker': r'\b(docker|containerd|containers?|podman|compose)\b',
-    'Webservices': r'\b(http|https|ssl|tls|certificate|webservices?|webserver|websites?|uptime kuma|response time|status code)\b',
-    'Network': r'\b(powerline|homeplug|dlan|wan|failover|unifi|fritzbox|fritz box|router|gateway|network|ethernet|wlan|wifi|wi fi|ping|packet loss|link rate|dns|latency|ipv6|ipv4)\b',
-    'Server': r'\b(pironman|raspberry pi|raspberrypi|infrastructure|system monitor|windows2mqtt|bitcoin|cpu|processor|memory|ram|swap|disk|nvme|filesystem|systemd|load average|throttling|uptime)\b',
+    'Webservices': r'\b(http|https|ssl|tls|certificate|webservices?|webserver|websites?|response time|status code)\b',
+    'Network': r'\b(powerline|homeplug|wan|failover|router|gateway|network|ethernet|wlan|wifi|wi fi|ping|packet loss|link rate|dns|latency|ipv6|ipv4)\b',
+    'Server': r'\b(infrastructure|system monitor|system diagnostics|host|server|hardware health|cpu|processor|memory|ram|swap|disk|nvme|filesystem|systemd|load average|throttling)\b',
 }
 ALLOWED = {'sensor','binary_sensor','update'}
 
 def words(value):
     return re.sub(r'[^a-z0-9]+',' ',str(value or '').lower()).strip()
+
+def is_repository_statistic(metric):
+    """Recognize repository audience statistics by metric identity, not vendor."""
+    return bool(re.fullmatch(
+        r"(?:clones|unique clones|unique cloners|views|unique views|visitors|"
+        r"unique visitors|repository stars|repository forks|repository downloads)"
+        r"(?: (?:last )?\d+ days?)?",
+        metric,
+    ))
+
 
 def discover(states, entities, devices, areas):
     er = {x['entity_id']:x for x in entities}
@@ -28,23 +38,27 @@ def discover(states, entities, devices, areas):
         dev = dr.get(ent.get('device_id'),{})
         label = dev.get('name_by_user') or dev.get('name') or 'Unassigned'
         own = words(' '.join(str(v or '') for v in (eid,attrs.get('friendly_name'),ent.get('name'),ent.get('original_name'))))
-        context = words(' '.join(str(v or '') for v in (label,dev.get('manufacturer'),dev.get('model'),ent.get('platform'))))
-        platform = ent.get('platform', '')
-        if platform in {'github_traffic', 'marketplace', 'weishaupt_wtc_lan'} or re.search(r'\b(hame energy|jpls|github traffic)\b', context):
-            continue
+        # Integration platform is not a classification or exclusion rule.
+        context = words(' '.join(str(v or '') for v in (label,dev.get('manufacturer'),dev.get('model'))))
         # Registry metric names are less affected by host-name prefixes.
         metric = words(ent.get('original_name') or ent.get('name') or '')
         combined = metric + ' ' + own
+        if is_repository_statistic(metric):
+            continue
         section = None
-        if re.search(r'\b(docker|containerd|podman)\b', combined + ' ' + context):
+        if re.fullmatch(r"containers? (?:cpu|processor|memory|ram)(?: [a-z0-9]+)*", metric):
+            section = 'Docker'
+        elif re.search(r'\b(docker|containerd|podman)\b', combined + ' ' + context):
             section = 'Docker'
         elif re.search(r'\b(http status|http code|status code|response time|ssl|tls|certificate|https?)\b', combined):
             section = 'Webservices'
-        elif re.search(r'\b(cloudflare edge|tcp latency|dns|wan|failover|ethernet|wlan|wifi|wi fi|ipv6|ipv4|packet loss|link rate|network gateway|network received|network sent)\b', combined + ' ' + context):
+        elif re.search(r'\b(tcp latency|dns|wan|failover|ethernet|wlan|wifi|wi fi|ipv6|ipv4|packet loss|link rate|network gateway|network received|network sent)\b', combined + ' ' + context):
             section = 'Network'
-        elif platform in {'pironman5','windows2mqtt','bitcoin_node_monitor','bitcoin_pi_node'} or re.search(r'\b(system diagnostics|filesystem|cpu|processor|memory|ram|swap|disk|nvme|systemd|load average|throttling|hardware health|pironman|agent watchdog)\b', combined + ' ' + context):
+        elif re.search(r'\b(system diagnostics|filesystem|cpu|processor|memory|ram|swap|disk|nvme|systemd|load average|throttling|hardware health|agent watchdog|system monitor|board temperature|host temperature|system temperature)\b', combined + ' ' + context):
             section = 'Server'
-        elif re.search(r'\b(cloudflared|websites?|webservices?|uptime kuma)\b', combined + ' ' + context) or re.search(r'\b[a-z0-9-]+\.(de|ch|com|net|org|io)\b', eid + ' ' + label):
+        elif re.search(r'\buptime\b', combined):
+            section = 'Server'
+        elif re.search(r'\b(websites?|webservices?)\b', combined + ' ' + context) or re.search(r'\b[a-z0-9-]+\.(de|ch|com|net|org|io)\b', eid + ' ' + label):
             section = 'Webservices'
         else:
             # A host named Webserver is not itself an HTTP endpoint.
