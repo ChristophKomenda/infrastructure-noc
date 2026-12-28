@@ -6,7 +6,7 @@ from .filters import KEYS, validate_config
 
 
 def schema(options):
-    return vol.Schema({vol.Optional(k, default=", ".join(options.get(k, []))): str for k in sorted(KEYS)})
+    return vol.Schema({vol.Optional(k, description={"suggested_value": ", ".join(options.get(k, []))}): str for k in sorted(KEYS)})
 
 
 def parse(data):
