@@ -1,3 +1,11 @@
+# v1.1.2 — Discovery filter maintenance
+
+- Use suggested values instead of defaults in the Home Assistant options flow, so saved discovery filters can be cleared.
+- Align the CLI and integration versions.
+- Minimal backport to v1.1.1; no v1.2–v1.4 feature changes.
+
+Addresses the follow-up review in hacs/default#15895. No new live Home Assistant deployment is claimed.
+
 # v1.1.1 — HACS review maintenance
 
 - Remove installation-specific exclusions, platform allowlists and vendor-name classification heuristics from shared discovery.
