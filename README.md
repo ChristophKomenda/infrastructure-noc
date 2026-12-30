@@ -6,12 +6,6 @@
 
 **Infrastructure & Security Observability for Home Assistant**
 
-[![Stable release](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-noc?label=stable)](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest)
-[![Global Portability preview](https://img.shields.io/badge/Preview-v1.4.0--rc.3-555555)](https://github.com/ChristophKomenda/infrastructure-noc/releases)
-[![Native validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml)
-[![CLI validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml)
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
 ## Your infrastructure. One intelligent overview.
 
 Automatically turn existing Home Assistant monitoring
@@ -21,9 +15,17 @@ dashboard** — without building every card yourself.
 **See what changed. Understand what matters.
 Know what to check next.**
 
-**[Get started →](#installation)** ·
-[Stable release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) ·
-[Global Portability previews](https://github.com/ChristophKomenda/infrastructure-noc/releases)
+[![Open in HACS / Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=infrastructure-noc&category=integration)
+
+**Infrastructure NOC** is included in the [HACS default catalog](https://github.com/hacs/default/pull/15895). The native integration uses existing Home Assistant monitoring entities. Complete integration setup and create the dashboard after downloading.
+
+[Installation & dashboard setup](#installation) · [Stable release](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest) · [Global Portability previews](https://github.com/ChristophKomenda/infrastructure-noc/releases)
+
+[![Stable release](https://img.shields.io/github/v/release/ChristophKomenda/infrastructure-noc?label=stable)](https://github.com/ChristophKomenda/infrastructure-noc/releases/latest)
+[![Global Portability preview](https://img.shields.io/badge/Preview-v1.4.0--rc.3-555555)](https://github.com/ChristophKomenda/infrastructure-noc/releases)
+[![Native validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/native.yml)
+[![CLI validation](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml/badge.svg)](https://github.com/ChristophKomenda/infrastructure-noc/actions/workflows/validate.yml)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 | **622 entities** | **9 dashboard views** | **195/195 tests** |
 | :---: | :---: | :---: |
@@ -68,7 +70,7 @@ Review discovery filters before making further changes.
 2. Search for **Infrastructure NOC**, open the integration and download it.
 3. Restart Home Assistant.
 
-If the integration is not yet listed in your catalog, add it as a custom repository:
+The integration is included in the [HACS default catalog](https://github.com/hacs/default/pull/15895). If it is not visible after the catalog refreshes, add it as a custom repository:
 
 - In HACS, open the three-dot menu → **Custom repositories**.
 - Enter `https://github.com/ChristophKomenda/infrastructure-noc` and select category **Integration**.
@@ -76,7 +78,7 @@ If the integration is not yet listed in your catalog, add it as a custom reposit
 
 [![Open in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=infrastructure-noc&category=integration)
 
-The badge is a shortcut for adding the custom repository. Alternatively, download the selected version from [GitHub Releases](https://github.com/ChristophKomenda/infrastructure-noc/releases), extract it, copy `custom_components/infrastructure_noc` into your HA configuration directory's `custom_components` folder, and restart Home Assistant.
+The badge opens the integration repository in the Marketplace; no custom repository is normally required. Alternatively, download the selected version from [GitHub Releases](https://github.com/ChristophKomenda/infrastructure-noc/releases), extract it, copy `custom_components/infrastructure_noc` into your HA configuration directory's `custom_components` folder, and restart Home Assistant.
 
 **2. Add Infrastructure NOC**
 
@@ -586,7 +588,7 @@ automations.
 
 **Can I monitor multiple Raspberry Pis, Windows PCs or Docker hosts?** Yes, if their monitoring integrations expose suitable entities in HA. No specific hardware is required.
 
-**Is Infrastructure NOC available in HACS?** Yes, you can install it as a custom integration through HACS/Marketplace. If it is not in your catalog, follow the custom repository steps under [Installation](#installation).
+**Is Infrastructure NOC available in HACS?** Yes, it is included in the [HACS default catalog](https://github.com/hacs/default/pull/15895). Search for Infrastructure NOC in HACS / Marketplace and follow [Installation](#installation).
 
 **Why is my device missing?** Check that its monitoring entities exist, are enabled and visible, match discovery heuristics and are not excluded by filters. Reopen the dashboard after changes.
 
